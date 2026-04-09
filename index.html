@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficLions — B2B Lead Generation & Data Automation</title>
+    <meta name="description" content="TrafficLions: B2B lead generation, verified databases, web scraping, and custom Python automation for Real Estate, E-Commerce, and B2B companies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#1E3A8A;--primary-light:#3B82F6;--accent:#60A5FA;--bg-dark:#0B1120;--bg-card:#111827;--bg-card-hover:#1a2540;--text:#F1F5F9;--text-muted:#94A3B8;--text-dim:#64748B;--gradient-1:linear-gradient(135deg,#1E3A8A,#3B82F6);--gradient-2:linear-gradient(135deg,#1E3A8A,#60A5FA,#3B82F6);--border:rgba(59,130,246,0.15)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-dark);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+        /* NAV */
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;transition:all .3s;background:transparent}
+        nav.scrolled{background:rgba(11,17,32,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.7rem 2rem}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-size:1.5rem;font-weight:800;background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+        .nav-links a{color:var(--text-muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .3s}
+        .nav-links a:hover{color:var(--text)}
+        .nav-cta{background:var(--gradient-1)!important;color:white!important;padding:.6rem 1.5rem;border-radius:8px;font-weight:600;transition:transform .3s,box-shadow .3s!important}
+        .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(59,130,246,.3)}
+
+        /* LANG SWITCHER */
+        .lang-switch{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-left:.5rem}
+        .lang-btn{background:transparent;color:var(--text-dim);border:none;padding:.4rem .6rem;font-size:.7rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit;letter-spacing:.5px}
+        .lang-btn:hover{color:var(--text)}
+        .lang-btn.active{background:var(--primary-light);color:white}
+        .lang-btn+.lang-btn{border-left:1px solid var(--border)}
+
+        .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px}
+        .burger span{width:25px;height:2px;background:var(--text);transition:all .3s}
+
+        /* HERO */
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:6rem 2rem 2rem;background:linear-gradient(180deg,#0B1120 0%,#111d3a 50%,#0B1120 100%);overflow:hidden}
+        .hero-bg{position:absolute;inset:0;overflow:hidden}
+        .hero-bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.15;animation:float 20s ease-in-out infinite}
+        .orb-1{width:600px;height:600px;background:var(--primary);top:-200px;right:-200px}
+        .orb-2{width:500px;height:500px;background:var(--primary-light);bottom:-200px;left:-200px;animation-delay:-10s}
+        .orb-3{width:300px;height:300px;background:var(--accent);top:50%;left:50%;animation-delay:-5s}
+        .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.03) 1px,transparent 1px);background-size:60px 60px}
+        @keyframes float{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(50px,-50px) scale(1.1)}50%{transform:translate(-30px,30px) scale(.95)}75%{transform:translate(20px,20px) scale(1.05)}}
+        .hero-content{max-width:900px;text-align:center;position:relative;z-index:2}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);padding:.5rem 1.2rem;border-radius:50px;font-size:.85rem;color:var(--accent);margin-bottom:2rem;font-weight:500}
+        .hero-badge .pulse{width:8px;height:8px;background:#34D399;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+        .hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-1.5px}
+        .hero h1 .highlight{background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero p{font-size:1.2rem;color:var(--text-muted);max-width:650px;margin:0 auto 2.5rem;line-height:1.7}
+        .hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+        .btn-primary{background:var(--gradient-1);color:white;padding:1rem 2.5rem;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;transition:all .3s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(59,130,246,.3)}
+        .btn-secondary{background:transparent;color:var(--text);padding:1rem 2.5rem;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;transition:all .3s;border:1px solid var(--border);display:inline-flex;align-items:center;gap:8px}
+        .btn-secondary:hover{background:rgba(59,130,246,.1);border-color:var(--primary-light);transform:translateY(-3px)}
+        .hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:4rem;flex-wrap:wrap}
+        .stat{text-align:center}
+        .stat-value{font-size:2.5rem;font-weight:800;background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .stat-label{font-size:.85rem;color:var(--text-dim);margin-top:.3rem}
+
+        /* SECTIONS */
+        section{padding:6rem 2rem;position:relative}
+        .section-header{text-align:center;max-width:700px;margin:0 auto 4rem}
+        .section-tag{display:inline-block;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--primary-light);margin-bottom:1rem}
+        .section-header h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:1rem}
+        .section-header p{color:var(--text-muted);font-size:1.1rem}
+
+        /* INDUSTRY TABS */
+        .industry-tabs{display:flex;justify-content:center;gap:.5rem;margin-bottom:3rem;flex-wrap:wrap}
+        .ind-tab{background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted);padding:.7rem 1.5rem;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit}
+        .ind-tab:hover{border-color:var(--primary-light);color:var(--text)}
+        .ind-tab.active{background:var(--gradient-1);color:white;border-color:transparent}
+
+        /* INDUSTRY CONTENT */
+        .ind-content{display:none;max-width:1100px;margin:0 auto}
+        .ind-content.active{display:block}
+        .ind-hero{text-align:center;margin-bottom:3rem}
+        .ind-hero h3{font-size:1.8rem;font-weight:800;margin-bottom:1rem}
+        .ind-hero p{color:var(--text-muted);max-width:700px;margin:0 auto;font-size:1.05rem;line-height:1.7}
+
+        .ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:2rem}
+        .ind-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .4s}
+        .ind-card:hover{border-color:rgba(59,130,246,.3);transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,.3)}
+        .ind-card h4{font-size:1.1rem;font-weight:700;margin-bottom:.8rem;color:var(--text)}
+        .ind-card p{color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem}
+        .ind-card ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+        .ind-card ul li{font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:8px}
+        .ind-card ul li::before{content:'';width:6px;height:6px;background:var(--primary-light);border-radius:50%;flex-shrink:0}
+
+        .ind-roi{background:rgba(59,130,246,.05);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-top:2rem;text-align:center}
+        .ind-roi h4{font-size:1.2rem;font-weight:700;margin-bottom:1rem}
+        .roi-grid{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+        .roi-item{text-align:center}
+        .roi-val{font-size:1.8rem;font-weight:800;color:var(--primary-light)}
+        .roi-label{font-size:.8rem;color:var(--text-dim);margin-top:.2rem}
+
+        /* SERVICES */
+        .services-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+        .service-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;transition:all .4s;position:relative;overflow:hidden}
+        .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-1);opacity:0;transition:opacity .4s}
+        .service-card:hover{border-color:rgba(59,130,246,.3);background:var(--bg-card-hover);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+        .service-card:hover::before{opacity:1}
+        .service-icon{width:56px;height:56px;background:rgba(59,130,246,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;border:1px solid rgba(59,130,246,.15)}
+        .service-card h3{font-size:1.3rem;font-weight:700;margin-bottom:.8rem}
+        .service-card p{color:var(--text-muted);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem}
+        .service-features{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+        .service-features li{font-size:.9rem;color:var(--text-muted);display:flex;align-items:center;gap:8px}
+        .service-features li::before{content:'';width:6px;height:6px;background:var(--primary-light);border-radius:50%;flex-shrink:0}
+
+        /* CASES */
+        .cases-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+        .case-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;transition:all .4s}
+        .case-card:hover{border-color:rgba(59,130,246,.3);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+        .case-industry{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--primary-light);background:rgba(59,130,246,.1);padding:.35rem .8rem;border-radius:6px;margin-bottom:1.2rem}
+        .case-card h3{font-size:1.2rem;font-weight:700;margin-bottom:1rem}
+        .case-card>p{color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem}
+        .case-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+        .metric{text-align:center}
+        .metric-value{font-size:1.5rem;font-weight:800;color:var(--primary-light)}
+        .metric-label{font-size:.75rem;color:var(--text-dim);margin-top:.2rem}
+
+        /* TEAM */
+        .team{background:linear-gradient(180deg,#0d1528 0%,var(--bg-dark) 100%)}
+        .team-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+        .team-card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:2.5rem 2rem;text-align:center;transition:all .4s}
+        .team-card:hover{border-color:rgba(59,130,246,.3);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+        .team-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:white;overflow:hidden}
+        .team-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+        .avatar-1{background:linear-gradient(135deg,#1E3A8A,#3B82F6)}
+        .avatar-2{background:linear-gradient(135deg,#065F46,#34D399)}
+        .avatar-3{background:linear-gradient(135deg,#7C3AED,#A78BFA)}
+        .avatar-4{background:linear-gradient(135deg,#B45309,#F59E0B)}
+        .team-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.3rem}
+        .team-role{font-size:.85rem;color:var(--primary-light);font-weight:600;margin-bottom:1rem}
+        .team-bio{font-size:.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.2rem}
+        .team-skills{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+        .team-skill{font-size:.7rem;background:rgba(59,130,246,.1);color:var(--accent);padding:.25rem .6rem;border-radius:5px;font-weight:500}
+
+        /* TESTIMONIALS */
+        .testimonials-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+        .testimonial-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;position:relative}
+        .testimonial-card::before{content:'\201C';position:absolute;top:1.2rem;left:1.5rem;font-size:4rem;color:rgba(59,130,246,.15);font-family:Georgia,serif;line-height:1}
+        .testimonial-text{font-size:.95rem;color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem;font-style:italic;position:relative;z-index:1}
+        .testimonial-author{display:flex;align-items:center;gap:1rem}
+        .testimonial-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:white}
+        .testimonial-info h4{font-size:.9rem;font-weight:600}
+        .testimonial-info p{font-size:.8rem;color:var(--text-dim)}
+
+        /* CONTACT */
+        .contact{background:linear-gradient(180deg,var(--bg-dark) 0%,#0d1528 100%)}
+        .contact-wrapper{max-width:700px;margin:0 auto}
+        .contact-form{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:3rem}
+        .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+        .form-group{display:flex;flex-direction:column;gap:.5rem}
+        .form-group.full-width{grid-column:1/-1}
+        .form-group label{font-size:.85rem;font-weight:600;color:var(--text-muted)}
+        .form-group input,.form-group textarea,.form-group select{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.2rem;color:var(--text);font-size:.95rem;font-family:inherit;transition:all .3s;outline:none}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+        .form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-dim)}
+        .form-group textarea{min-height:120px;resize:vertical}
+        .form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394A3B8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+        .form-group select option{background:var(--bg-card);color:var(--text)}
+        .form-submit{margin-top:1.5rem;width:100%;background:var(--gradient-1);color:white;padding:1.1rem;border-radius:12px;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .3s}
+        .form-submit:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(59,130,246,.3)}
+        .form-note{text-align:center;margin-top:1rem;font-size:.8rem;color:var(--text-dim)}
+        .form-success{display:none;text-align:center;padding:3rem 2rem}
+        .form-success.show{display:block}
+        .form-success .check{width:80px;height:80px;background:rgba(52,211,153,.1);border:2px solid #34D399;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem}
+        .form-success h3{font-size:1.5rem;margin-bottom:.5rem}
+        .form-success p{color:var(--text-muted)}
+
+        /* FOOTER */
+        footer{background:var(--bg-card);border-top:1px solid var(--border);padding:3rem 2rem}
+        .footer-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+        .footer-left p{color:var(--text-dim);font-size:.85rem}
+        .footer-links{display:flex;gap:2rem}
+        .footer-links a{color:var(--text-muted);text-decoration:none;font-size:.9rem;transition:color .3s;display:flex;align-items:center;gap:6px}
+        .footer-links a:hover{color:var(--primary-light)}
+
+        /* ANIMATIONS */
+        .fade-up{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+        .fade-up.visible{opacity:1;transform:translateY(0)}
+
+        /* RESPONSIVE */
+        @media(max-width:768px){
+            .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(11,17,32,.98);backdrop-filter:blur(20px);padding:1.5rem 2rem;gap:1rem;border-bottom:1px solid var(--border)}
+            .nav-links.active{display:flex}
+            .burger{display:flex}
+            .lang-switch{margin-left:0;margin-top:.5rem}
+            .hero h1{font-size:2.2rem}
+            .hero-stats{gap:1.5rem}
+            .services-grid,.cases-grid,.testimonials-grid,.ind-grid{grid-template-columns:1fr}
+            .team-grid{grid-template-columns:repeat(2,1fr)}
+            .form-grid{grid-template-columns:1fr}
+            .footer-content{flex-direction:column;text-align:center}
+            .footer-links{flex-direction:column;gap:1rem;align-items:center}
+            .metric-value{font-size:1.2rem}
+            .contact-form{padding:2rem 1.5rem}
+            .industry-tabs{gap:.3rem}
+            .ind-tab{padding:.5rem 1rem;font-size:.8rem}
+        }
+        @media(max-width:520px){.team-grid{grid-template-columns:1fr}}
+        /* MODALS */
+        .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;align-items:center;justify-content:center;padding:2rem;overflow-y:auto}
+        .modal.active{display:flex}
+        .modal-content{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;max-width:700px;width:100%;padding:3rem;max-height:90vh;overflow-y:auto;position:relative}
+        .modal-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer;transition:color .3s}
+        .modal-close:hover{color:var(--text)}
+        .modal-section{margin-bottom:2.5rem}
+        .modal-section h3{font-size:1.4rem;font-weight:700;margin-bottom:1rem;color:var(--primary-light)}
+        .modal-section p{color:var(--text-muted);line-height:1.8;margin-bottom:.8rem}
+        .modal-cta{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+        .modal-cta .quick-btn{flex:1;min-width:150px;text-align:center;justify-content:center}
+        .case-card{cursor:pointer}
+        .case-card:hover{box-shadow:0 20px 50px rgba(59,130,246,.2)}
+        @media(max-width:520px){.modal-content{padding:2rem}.modal-section h3{font-size:1.2rem}.modal-cta{flex-direction:column}.modal-cta .quick-btn{width:100%}}
+        /* QUICK CONTACT */
+        .quick-contact{text-align:center;margin-bottom:2.5rem}
+        .quick-contact-label{color:var(--text-muted);font-size:.9rem;margin-bottom:1rem;font-weight:500}
+        .quick-contact-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:.8rem}
+        .quick-btn{display:inline-flex;align-items:center;gap:.7rem;padding:.85rem 1.8rem;border-radius:12px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .3s}
+        .quick-btn-tg{background:rgba(41,182,246,.1);color:#29B6F6;border:1px solid rgba(41,182,246,.3)}
+        .quick-btn-tg:hover{background:rgba(41,182,246,.2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(41,182,246,.15)}
+        .quick-btn-email{background:rgba(59,130,246,.08);color:var(--accent);border:1px solid var(--border)}
+        .quick-btn-email:hover{background:rgba(59,130,246,.15);transform:translateY(-2px)}
+        .contact-divider{display:flex;align-items:center;gap:1rem;margin:0 0 2.5rem;color:var(--text-dim);font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+        .contact-divider::before,.contact-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+        @media(max-width:520px){.quick-contact-btns{flex-direction:column;align-items:center}}
+
+        /* === GLASSMORPHISM === */
+        :root{
+            --glass-bg: rgba(255,255,255,0.04);
+            --glass-bg-hover: rgba(255,255,255,0.08);
+            --glass-border: rgba(255,255,255,0.1);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --glass-blur: blur(16px);
+        }
+        body{background:radial-gradient(ellipse at 20% 50%,rgba(30,58,138,0.3) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(124,58,237,0.2) 0%,transparent 50%),radial-gradient(ellipse at 60% 80%,rgba(59,130,246,0.15) 0%,transparent 50%),#080e1c}
+        .hero{background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,0.2) 0%,transparent 70%),linear-gradient(180deg,#080e1c 0%,#0d1528 100%)}
+        .ind-card,.service-card,.case-card,.team-card,.testimonial-card,.contact-form,.modal-content{
+            background:var(--glass-bg)!important;
+            backdrop-filter:var(--glass-blur);
+            -webkit-backdrop-filter:var(--glass-blur);
+            border:1px solid var(--glass-border)!important;
+            box-shadow:var(--glass-shadow);
+        }
+        .ind-card:hover,.service-card:hover,.case-card:hover,.team-card:hover{
+            background:var(--glass-bg-hover)!important;
+            border-color:rgba(99,130,246,0.3)!important;
+            box-shadow:0 20px 60px rgba(59,130,246,0.15),var(--glass-shadow)!important;
+        }
+        nav.scrolled{background:rgba(8,14,28,0.7)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--glass-border)}
+        .ind-tab{background:var(--glass-bg);border:1px solid var(--glass-border)}
+        .ind-tab.active{background:var(--gradient-1);border-color:transparent}
+        .ind-tab:hover{background:var(--glass-bg-hover);border-color:rgba(99,130,246,0.3)}
+        .ind-roi{background:rgba(59,130,246,0.05)!important;backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border)!important}
+        .form-group input,.form-group textarea,.form-group select{background:rgba(255,255,255,0.05)!important;border:1px solid var(--glass-border)!important;backdrop-filter:blur(8px)}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(99,130,246,0.5)!important;box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+        .quick-btn-tg,.quick-btn-email{backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+        section{background:transparent!important}
+        .team{background:transparent!important}
+        .contact{background:transparent!important}
+        footer{background:rgba(255,255,255,0.02)!important;backdrop-filter:var(--glass-blur);border-top:1px solid var(--glass-border)!important}
+        .hero-badge{backdrop-filter:blur(8px)}
+        .team-skill{background:rgba(99,130,246,0.12);border:1px solid rgba(99,130,246,0.2)}
+        .service-card::before{background:linear-gradient(90deg,#3B82F6,#7C3AED)!important}
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <div class="nav-container">
+        <div class="logo">TrafficLions</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#industries" data-i18n="nav_industries">Industries</a></li>
+            <li><a href="#contact" data-i18n="nav_services">Services</a></li>
+            <li><a href="#cases" data-i18n="nav_cases">Cases</a></li>
+            <li><a href="#team" data-i18n="nav_team">Team</a></li>
+            <li><a href="#contact" class="nav-cta" data-i18n="nav_cta">Get Started</a></li>
+            <li>
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="ua">UA</button>
+                </div>
+            </li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:8px">
+            <div class="lang-switch" id="mobileLang" style="display:none">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="ua">UA</button>
+            </div>
+            <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="grid-bg"></div></div>
+    <div class="hero-content">
+        <div class="hero-badge"><div class="pulse"></div><span data-i18n="hero_badge">Accepting new clients</span></div>
+        <h1 data-i18n="hero_h1">Your Next 1,000 Clients. <span class="highlight">Found, Verified, Delivered.</span></h1>
+        <p data-i18n="hero_p">Web scraping, verified databases, cold email outreach, and custom automation for Real Estate, E-Commerce, and B2B companies. One-time setup, daily results.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span data-i18n="hero_btn1">Free Consultation</span></a>
+            <a href="#industries" class="btn-secondary"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="hero_btn2">Explore Solutions</span></a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-value">120K+</div><div class="stat-label" data-i18n="stat_leads">Leads Delivered</div></div>
+            <div class="stat"><div class="stat-value">97%</div><div class="stat-label" data-i18n="stat_accuracy">Data Accuracy</div></div>
+            <div class="stat"><div class="stat-value">60+</div><div class="stat-label" data-i18n="stat_clients">Clients Served</div></div>
+            <div class="stat"><div class="stat-value">0$/mo</div><div class="stat-label" data-i18n="stat_sub">No Subscriptions</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+    <div class="section-header fade-up">
+        <div class="section-tag" data-i18n="ind_tag">Industries</div>
+        <h2 data-i18n="ind_h2">Solutions Tailored to Your Industry</h2>
+        <p data-i18n="ind_p">We build custom data collection and lead generation systems for specific business verticals</p>
+    </div>
+    <div class="industry-tabs fade-up">
+        <button class="ind-tab active" data-ind="realestate" data-i18n="tab_re">Real Estate</button>
+        <button class="ind-tab" data-ind="ecommerce" data-i18n="tab_ec">E-Commerce</button>
+        <button class="ind-tab" data-ind="b2b" data-i18n="tab_b2b">B2B Lead Gen</button>
+        <button class="ind-tab" data-ind="software" data-i18n="tab_sw">Custom Software</button>
+    </div>
+
+    <!-- REAL ESTATE -->
+    <div class="ind-content active" id="ind-realestate">
+        <div class="ind-hero">
+            <h3 data-i18n="re_h3">Real Estate Intelligence</h3>
+            <p data-i18n="re_p">Automated property data collection, market monitoring, and competitor analysis. Stop copying data manually — get real-time insights delivered to your spreadsheet every day.</p>
+        </div>
+        <div class="ind-grid">
+            <div class="ind-card">
+                <h4 data-i18n="re_c1_h">Market Monitoring</h4>
+                <p data-i18n="re_c1_p">Daily automated scraping of property listings, transaction prices, and market trends from platforms like DXBInteract, Bayut, PropertyFinder, Zillow.</p>
+                <ul>
+                    <li data-i18n="re_c1_l1">Property prices & transaction history</li>
+                    <li data-i18n="re_c1_l2">Specifications (beds, baths, sqm)</li>
+                    <li data-i18n="re_c1_l3">Capital appreciation tracking</li>
+                    <li data-i18n="re_c1_l4">100-1,000 properties/day automated</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="re_c2_h">Agent & Developer Databases</h4>
+                <p data-i18n="re_c2_p">Build verified contact lists of real estate agents, property developers, and investors from LinkedIn, directories, and industry platforms.</p>
+                <ul>
+                    <li data-i18n="re_c2_l1">Agent email & phone verification</li>
+                    <li data-i18n="re_c2_l2">Developer company profiles</li>
+                    <li data-i18n="re_c2_l3">Investor contact enrichment</li>
+                    <li data-i18n="re_c2_l4">CRM-ready exports</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="re_c3_h">Competitive Intelligence</h4>
+                <p data-i18n="re_c3_p">Track competitor listings, pricing changes, and new developments. Get alerts when competitors add new properties or change prices.</p>
+                <ul>
+                    <li data-i18n="re_c3_l1">Competitor price monitoring</li>
+                    <li data-i18n="re_c3_l2">New listing alerts</li>
+                    <li data-i18n="re_c3_l3">Market trend reports</li>
+                    <li data-i18n="re_c3_l4">See trends before competitors</li>
+                </ul>
+            </div>
+        </div>
+        <div class="ind-roi">
+            <h4 data-i18n="re_roi_h">Real Estate ROI</h4>
+            <div class="roi-grid">
+                <div class="roi-item"><div class="roi-val">80+</div><div class="roi-label" data-i18n="re_roi_1">Hours saved/month</div></div>
+                <div class="roi-item"><div class="roi-val">$3-6K</div><div class="roi-label" data-i18n="re_roi_2">Monthly savings</div></div>
+                <div class="roi-item"><div class="roi-val">3 days</div><div class="roi-label" data-i18n="re_roi_3">Payback period</div></div>
+            </div>
+            <button class="cta-btn" onclick="openModal('industryModal_re')" style="margin-top:2rem;" data-i18n="ind_learn_more">Learn More</button>
+        </div>
+    </div>
+
+    <!-- E-COMMERCE -->
+    <div class="ind-content" id="ind-ecommerce">
+        <div class="ind-hero">
+            <h3 data-i18n="ec_h3">E-Commerce Data & Automation</h3>
+            <p data-i18n="ec_p">Monitor competitor prices, track product availability, and build seller databases from Amazon, eBay, Shopify stores, and any marketplace.</p>
+        </div>
+        <div class="ind-grid">
+            <div class="ind-card">
+                <h4 data-i18n="ec_c1_h">Price Monitoring</h4>
+                <p data-i18n="ec_c1_p">Automated daily collection of competitor prices, discounts, stock levels, and shipping info. Get notified when competitors change prices.</p>
+                <ul>
+                    <li data-i18n="ec_c1_l1">Competitor price tracking</li>
+                    <li data-i18n="ec_c1_l2">Stock availability alerts</li>
+                    <li data-i18n="ec_c1_l3">Discount & promo monitoring</li>
+                    <li data-i18n="ec_c1_l4">Dynamic pricing support</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="ec_c2_h">Seller & Brand Databases</h4>
+                <p data-i18n="ec_c2_p">Extract seller contact information from Amazon, eBay, Etsy, and Shopify. Build verified B2B lists for partnerships and outreach.</p>
+                <ul>
+                    <li data-i18n="ec_c2_l1">Amazon/eBay seller extraction</li>
+                    <li data-i18n="ec_c2_l2">Brand owner identification</li>
+                    <li data-i18n="ec_c2_l3">Email verification (89%+ valid)</li>
+                    <li data-i18n="ec_c2_l4">Revenue & review data enrichment</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="ec_c3_h">Review & Rating Analysis</h4>
+                <p data-i18n="ec_c3_p">Collect and analyze product reviews, ratings, and customer feedback across platforms. Identify trends and competitive opportunities.</p>
+                <ul>
+                    <li data-i18n="ec_c3_l1">Review aggregation</li>
+                    <li data-i18n="ec_c3_l2">Sentiment analysis</li>
+                    <li data-i18n="ec_c3_l3">Product gap identification</li>
+                    <li data-i18n="ec_c3_l4">Category trend reports</li>
+                </ul>
+            </div>
+        </div>
+        <div class="ind-roi">
+            <h4 data-i18n="ec_roi_h">E-Commerce ROI</h4>
+            <div class="roi-grid">
+                <div class="roi-item"><div class="roi-val">20+</div><div class="roi-label" data-i18n="ec_roi_1">Hours saved/month</div></div>
+                <div class="roi-item"><div class="roi-val">$600-1.2K</div><div class="roi-label" data-i18n="ec_roi_2">Monthly savings</div></div>
+                <div class="roi-item"><div class="roi-val">10x</div><div class="roi-label" data-i18n="ec_roi_3">More data coverage</div></div>
+            </div>
+            <button class="cta-btn" onclick="openModal('industryModal_ec')" style="margin-top:2rem;" data-i18n="ind_learn_more">Learn More</button>
+        </div>
+    </div>
+
+    <!-- B2B -->
+    <div class="ind-content" id="ind-b2b">
+        <div class="ind-hero">
+            <h3 data-i18n="b2b_h3">B2B Lead Generation</h3>
+            <p data-i18n="b2b_p">Multi-source prospecting from LinkedIn, Twitter/X, directories, and industry platforms. Verified databases and cold email campaigns that deliver meetings to your calendar.</p>
+        </div>
+        <div class="ind-grid">
+            <div class="ind-card">
+                <h4 data-i18n="b2b_c1_h">LinkedIn Prospecting</h4>
+                <p data-i18n="b2b_c1_p">Sales Navigator scraping with ICP-based filtering. Extract decision-makers with verified emails, enriched company data, and activity signals.</p>
+                <ul>
+                    <li data-i18n="b2b_c1_l1">Title & company filtering</li>
+                    <li data-i18n="b2b_c1_l2">Email verification (97%+)</li>
+                    <li data-i18n="b2b_c1_l3">Phone & LinkedIn enrichment</li>
+                    <li data-i18n="b2b_c1_l4">Tech stack & revenue data</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="b2b_c2_h">Twitter/X Intelligence</h4>
+                <p data-i18n="b2b_c2_p">Monitor Twitter for buying signals: fundraising announcements, job postings, product launches. Build real-time prospect lists from social activity.</p>
+                <ul>
+                    <li data-i18n="b2b_c2_l1">Keyword & hashtag monitoring</li>
+                    <li data-i18n="b2b_c2_l2">Founder & exec identification</li>
+                    <li data-i18n="b2b_c2_l3">Intent signal detection</li>
+                    <li data-i18n="b2b_c2_l4">Automated enrichment pipeline</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="b2b_c3_h">Cold Email Outreach</h4>
+                <p data-i18n="b2b_c3_p">Full infrastructure setup, domain warming, personalized sequences, and A/B testing. We deliver qualified meetings, not just contacts.</p>
+                <ul>
+                    <li data-i18n="b2b_c3_l1">Domain & mailbox setup</li>
+                    <li data-i18n="b2b_c3_l2">SPF/DKIM/DMARC config</li>
+                    <li data-i18n="b2b_c3_l3">Personalized sequences</li>
+                    <li data-i18n="b2b_c3_l4">Weekly analytics reports</li>
+                </ul>
+            </div>
+        </div>
+        <div class="ind-roi">
+            <h4 data-i18n="b2b_roi_h">B2B Lead Gen ROI</h4>
+            <div class="roi-grid">
+                <div class="roi-item"><div class="roi-val">30+</div><div class="roi-label" data-i18n="b2b_roi_1">Hours saved/month</div></div>
+                <div class="roi-item"><div class="roi-val">$800-2K</div><div class="roi-label" data-i18n="b2b_roi_2">Monthly savings</div></div>
+                <div class="roi-item"><div class="roi-val">10x</div><div class="roi-label" data-i18n="b2b_roi_3">More leads</div></div>
+            </div>
+            <button class="cta-btn" onclick="openModal('industryModal_b2b')" style="margin-top:2rem;" data-i18n="ind_learn_more">Learn More</button>
+        </div>
+    </div>
+
+    <!-- SOFTWARE -->
+    <div class="ind-content" id="ind-software">
+        <div class="ind-hero">
+            <h3 data-i18n="sw_h3">Custom Software & Bots</h3>
+            <p data-i18n="sw_p">Python-powered tools built for your specific workflow. Web scrapers, Telegram bots, CRM integrations, and data pipelines. One-time payment, no subscriptions.</p>
+        </div>
+        <div class="ind-grid">
+            <div class="ind-card">
+                <h4 data-i18n="sw_c1_h">Web Scrapers</h4>
+                <p data-i18n="sw_c1_p">Custom data collectors for any website. Set up once, runs daily. Results delivered to Google Sheets, your database, or API.</p>
+                <ul>
+                    <li data-i18n="sw_c1_l1">Any website supported</li>
+                    <li data-i18n="sw_c1_l2">JavaScript rendering</li>
+                    <li data-i18n="sw_c1_l3">Scheduled automation</li>
+                    <li data-i18n="sw_c1_l4">Google Sheets integration</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="sw_c2_h">Telegram & Discord Bots</h4>
+                <p data-i18n="sw_c2_p">Custom bots for notifications, data delivery, customer support, and workflow automation. Built to your exact specifications.</p>
+                <ul>
+                    <li data-i18n="sw_c2_l1">Alert & notification bots</li>
+                    <li data-i18n="sw_c2_l2">Data query bots</li>
+                    <li data-i18n="sw_c2_l3">CRM integration bots</li>
+                    <li data-i18n="sw_c2_l4">Multi-platform support</li>
+                </ul>
+            </div>
+            <div class="ind-card">
+                <h4 data-i18n="sw_c3_h">API & CRM Integrations</h4>
+                <p data-i18n="sw_c3_p">Connect your tools and automate workflows. HubSpot, Pipedrive, Salesforce, Google Sheets, Slack — we build the bridges.</p>
+                <ul>
+                    <li data-i18n="sw_c3_l1">CRM data sync</li>
+                    <li data-i18n="sw_c3_l2">Webhook automation</li>
+                    <li data-i18n="sw_c3_l3">Custom dashboards</li>
+                    <li data-i18n="sw_c3_l4">Data enrichment pipelines</li>
+                </ul>
+            </div>
+        </div>
+        <div class="ind-roi">
+            <h4 data-i18n="sw_roi_h">Why Custom Software?</h4>
+            <div class="roi-grid">
+                <div class="roi-item"><div class="roi-val">1×</div><div class="roi-label" data-i18n="sw_roi_1">One-time payment</div></div>
+                <div class="roi-item"><div class="roi-val">$0</div><div class="roi-label" data-i18n="sw_roi_2">Monthly fees</div></div>
+                <div class="roi-item"><div class="roi-val">Fast</div><div class="roi-label" data-i18n="sw_roi_3">Delivery</div></div>
+            </div>
+            <button class="cta-btn" onclick="openModal('industryModal_sw')" style="margin-top:2rem;" data-i18n="ind_learn_more">Learn More</button>
+        </div>
+    </div>
+</section>
+
+<!-- INDUSTRY MODALS -->
+<div class="modal" id="industryModal_re">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('industryModal_re')">&times;</button>
+        <div class="modal-section">
+            <h3 data-i18n="ind_re_challenge">The Challenge</h3>
+            <p data-i18n="ind_re_challenge_text">Real estate professionals waste hours daily copying property listings from multiple sites into spreadsheets. Market intelligence is always 1-2 days behind. Competitive analysis happens manually. You're missing deals and market signals because your data is stale.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_re_solution">Our Solution</h3>
+            <p data-i18n="ind_re_solution_text">We build automated scrapers that pull property data from all major platforms (DXBInteract, Bayut, PropertyFinder, Zillow) daily. Your data flows into Google Sheets every morning with complete listings, prices, specifications, and transaction history. You get real-time price trends, capital appreciation tracking, and competitor monitoring — all hands-free.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_re_results">What You Get</h3>
+            <p data-i18n="ind_re_results_text"><strong>100-1000 properties/day automated</strong> — complete market coverage in one spreadsheet.</p>
+            <p data-i18n="ind_re_results_text2"><strong>40+ hours freed monthly</strong> — your analyst focuses on strategy, not data entry.</p>
+            <p data-i18n="ind_re_results_text3"><strong>Real-time price intelligence</strong> — spot market moves before competitors.</p>
+            <p data-i18n="ind_re_results_text4"><strong>Verified agent & developer databases</strong> — enrich contacts with emails and phones for outreach campaigns.</p>
+        </div>
+        <div class="modal-cta">
+            <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+            </a>
+            <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span data-i18n="modal_cta_email">Get a Quote</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="industryModal_ec">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('industryModal_ec')">&times;</button>
+        <div class="modal-section">
+            <h3 data-i18n="ind_ec_challenge">The Challenge</h3>
+            <p data-i18n="ind_ec_challenge_text">E-commerce teams spend hours daily monitoring competitor prices across Amazon, eBay, Shopify. Manual pricing adjustments are slow. You don't have verified seller contact lists for partnerships. Stock alerts come too late. You're flying blind compared to competitors with data automation.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_ec_solution">Our Solution</h3>
+            <p data-i18n="ind_ec_solution_text">We extract seller data from Amazon, eBay, Etsy, and Shopify with automated price monitoring. Get daily competitor price updates, stock availability alerts, and review analytics. Build verified B2B seller databases with extracted emails and revenue data — perfect for partnerships and cold outreach campaigns.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_ec_results">What You Get</h3>
+            <p data-i18n="ind_ec_results_text"><strong>Real-time competitor price tracking</strong> — adjust your strategy before market shifts.</p>
+            <p data-i18n="ind_ec_results_text2"><strong>20+ hours saved monthly</strong> — eliminate manual price monitoring workflows.</p>
+            <p data-i18n="ind_ec_results_text3"><strong>6,000+ verified seller contacts</strong> — with emails, revenue data, and review metrics for outreach.</p>
+            <p data-i18n="ind_ec_results_text4"><strong>89%+ email validity</strong> — cold email campaigns with 10x better deliverability.</p>
+        </div>
+        <div class="modal-cta">
+            <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+            </a>
+            <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span data-i18n="modal_cta_email">Get a Quote</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="industryModal_b2b">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('industryModal_b2b')">&times;</button>
+        <div class="modal-section">
+            <h3 data-i18n="ind_b2b_challenge">The Challenge</h3>
+            <p data-i18n="ind_b2b_challenge_text">B2B sales teams spend days building prospect lists from LinkedIn, spending money on subscribers, and getting outdated contacts. Cold email campaigns fail because data quality is poor. You need 3,000+ qualified decision-maker contacts with emails and phones, but building those lists manually takes weeks.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_b2b_solution">Our Solution</h3>
+            <p data-i18n="ind_b2b_solution_text">We extract decision-makers from LinkedIn, Twitter, directories, and Crunchbase with ICP-based filtering. Every contact is verified with email (97%+ validity), enriched with phone, company data, tech stack, and revenue signals. We handle domain warming, SPF/DKIM setup, and personalized sequence infrastructure — ready for your cold email campaigns.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_b2b_results">What You Get</h3>
+            <p data-i18n="ind_b2b_results_text"><strong>3,000-10,000 verified leads</strong> — by job title, company size, industry, and location.</p>
+            <p data-i18n="ind_b2b_results_text2"><strong>97%+ email accuracy</strong> — cold email campaigns with industry-leading reply rates.</p>
+            <p data-i18n="ind_b2b_results_text3"><strong>30+ hours saved monthly</strong> — no more LinkedIn scraping or list building.</p>
+            <p data-i18n="ind_b2b_results_text4"><strong>Complete outreach infrastructure</strong> — warming, sequence templates, and analytics reports included.</p>
+        </div>
+        <div class="modal-cta">
+            <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+            </a>
+            <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span data-i18n="modal_cta_email">Get a Quote</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="industryModal_sw">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('industryModal_sw')">&times;</button>
+        <div class="modal-section">
+            <h3 data-i18n="ind_sw_challenge">The Challenge</h3>
+            <p data-i18n="ind_sw_challenge_text">Generic SaaS tools don't fit your unique workflow. You need custom scrapers, data pipelines, and bot integrations but they're expensive and take months to build. Offshore teams deliver poor quality. You're stuck with manual processes that should be automated.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_sw_solution">Our Solution</h3>
+            <p data-i18n="ind_sw_solution_text">We build custom Python tools for your exact workflow. Web scrapers for any website, Telegram/Discord bots for notifications and data delivery, CRM integrations with Salesforce/HubSpot/Pipedrive. One-time payment, no monthly subscriptions. Your tools run forever — on your server, with your data.</p>
+        </div>
+        <div class="modal-section">
+            <h3 data-i18n="ind_sw_results">What You Get</h3>
+            <p data-i18n="ind_sw_results_text"><strong>Custom-built tools in 2-4 weeks</strong> — not months of waiting.</p>
+            <p data-i18n="ind_sw_results_text2"><strong>One-time payment, zero monthly fees</strong> — build it once, run forever.</p>
+            <p data-i18n="ind_sw_results_text3"><strong>JavaScript rendering & schedule automation</strong> — handles complex websites and daily runs.</p>
+            <p data-i18n="ind_sw_results_text4"><strong>Google Sheets, API, database integrations</strong> — results delivered to your preferred system.</p>
+        </div>
+        <div class="modal-cta">
+            <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+            </a>
+            <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span data-i18n="modal_cta_email">Get a Quote</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- CASES -->
+<section id="cases" style="background:linear-gradient(180deg,var(--bg-dark),#0d1528)">
+    <div class="section-header fade-up">
+        <div class="section-tag" data-i18n="cases_tag">Case Studies</div>
+        <h2 data-i18n="cases_h2">Results That Speak</h2>
+    </div>
+    <div class="cases-grid">
+        <div class="case-card fade-up" onclick="openModal('caseModal1')">
+            <div class="case-industry">Real Estate / Dubai</div>
+            <h3 data-i18n="cs1_h">Dubai Agency — Market Intelligence</h3>
+            <p data-i18n="cs1_p">Built automated scraper collecting 500+ property transactions daily from DXBInteract. Real-time Google Sheets dashboard with price trends, capital appreciation, and area analytics.</p>
+            <div class="case-metrics">
+                <div class="metric"><div class="metric-value">500+</div><div class="metric-label" data-i18n="cs1_m1">Properties/day</div></div>
+                <div class="metric"><div class="metric-value">$1.5K</div><div class="metric-label" data-i18n="cs1_m2">Saved/month</div></div>
+                <div class="metric"><div class="metric-value">9 days</div><div class="metric-label" data-i18n="cs1_m3">Payback</div></div>
+            </div>
+        </div>
+        <div class="case-card fade-up" onclick="openModal('caseModal2')">
+            <div class="case-industry">E-Commerce</div>
+            <h3 data-i18n="cs2_h">Amazon Seller Acquisition Campaign</h3>
+            <p data-i18n="cs2_p">Scraped 6,700 Amazon sellers with 100+ monthly sales, extracted contacts from brand sites and LinkedIn. Cold email campaign with 89% email validity and 12x ROI.</p>
+            <div class="case-metrics">
+                <div class="metric"><div class="metric-value">6,700</div><div class="metric-label" data-i18n="cs2_m1">Sellers</div></div>
+                <div class="metric"><div class="metric-value">89%</div><div class="metric-label" data-i18n="cs2_m2">Email Valid</div></div>
+                <div class="metric"><div class="metric-value">12x</div><div class="metric-label" data-i18n="cs2_m3">ROI</div></div>
+            </div>
+        </div>
+        <div class="case-card fade-up" onclick="openModal('caseModal3')">
+            <div class="case-industry">Venture Capital</div>
+            <h3 data-i18n="cs3_h">VC Fund — Twitter Deal Flow</h3>
+            <p data-i18n="cs3_p">Custom bot monitoring Twitter/X for founder fundraising signals. Extracted 4,800+ profiles, enriched with company data. 38 meetings booked in first quarter.</p>
+            <div class="case-metrics">
+                <div class="metric"><div class="metric-value">4,800</div><div class="metric-label" data-i18n="cs3_m1">Founders</div></div>
+                <div class="metric"><div class="metric-value">173</div><div class="metric-label" data-i18n="cs3_m2">Responded</div></div>
+                <div class="metric"><div class="metric-value">38</div><div class="metric-label" data-i18n="cs3_m3">Meetings</div></div>
+            </div>
+        </div>
+        <div class="case-card fade-up" onclick="openModal('caseModal4')">
+            <div class="case-industry">SaaS / HR-Tech</div>
+            <h3 data-i18n="cs4_h">HR Platform — LinkedIn Outreach</h3>
+            <p data-i18n="cs4_p">Built database of 3,200 HR Directors via LinkedIn. Personalized cold email sequence based on recent LinkedIn posts. 8.2% reply rate, 24 meetings in first month.</p>
+            <div class="case-metrics">
+                <div class="metric"><div class="metric-value">3,200</div><div class="metric-label" data-i18n="cs4_m1">Contacts</div></div>
+                <div class="metric"><div class="metric-value">24</div><div class="metric-label" data-i18n="cs4_m2">Meetings</div></div>
+                <div class="metric"><div class="metric-value">8.2%</div><div class="metric-label" data-i18n="cs4_m3">Reply Rate</div></div>
+            </div>
+        </div>
+        <div class="case-card fade-up" onclick="openModal('caseModal5')">
+            <div class="case-industry">FinTech</div>
+            <h3 data-i18n="cs5_h">Payment Startup — European Expansion</h3>
+            <p data-i18n="cs5_p">Multi-source database (LinkedIn + Crunchbase + local directories) of CFOs across Germany, UK, Netherlands. Personalized by company tech stack. 11% reply rate.</p>
+            <div class="case-metrics">
+                <div class="metric"><div class="metric-value">5,400</div><div class="metric-label" data-i18n="cs5_m1">Contacts</div></div>
+                <div class="metric"><div class="metric-value">42</div><div class="metric-label" data-i18n="cs5_m2">Meetings</div></div>
+                <div class="metric"><div class="metric-value">11%</div><div class="metric-label" data-i18n="cs5_m3">Reply Rate</div></div>
+            </div>
+        </div>
+        <div class="case-card fade-up" onclick="openModal('caseModal6')">
+            <div class="case-industry">B2B SaaS</div>
+            <h3 data-i18n="cs6_h">Analytics Tool — Competitor Poaching</h3>
+            <p data-i18n="cs6_p">Identified 2,300 companies using competitor's product via G2 reviews, Twitter mentions, and job postings. Targeted switch campaigns resulted in 7 closed deals.</p>
+            <div class="case-metrics">
+                <div class="metric"><div class="metric-value">2,300</div><div class="metric-label" data-i18n="cs6_m1">Companies</div></div>
+                <div class="metric"><div class="metric-value">19</div><div class="metric-label" data-i18n="cs6_m2">Demos</div></div>
+                <div class="metric"><div class="metric-value">7</div><div class="metric-label" data-i18n="cs6_m3">Deals Closed</div></div>
+            </div>
+        </div>
+        <div class="case-card fade-up" onclick="openModal('caseModal7')">
+            <div class="case-industry">iGaming / Betting</div>
+            <h3 data-i18n="cs7_h">iGaming Industry — LinkedIn Database</h3>
+            <p data-i18n="cs7_p">Built a verified LinkedIn contact database of iGaming professionals: CEOs, CPOs, Affiliate Managers, Heads of Product from Betsson, 888, Parimatch, SoftSwiss and 50+ operators. Geography: Malta, UK, Eastern Europe, Latam.</p>
+            <div class="case-metrics">
+                <div class="metric"><div class="metric-value">2,000+</div><div class="metric-label" data-i18n="cs7_m1">Profiles</div></div>
+                <div class="metric"><div class="metric-value">65%</div><div class="metric-label" data-i18n="cs7_m2">Email Match</div></div>
+                <div class="metric"><div class="metric-value">30%</div><div class="metric-label" data-i18n="cs7_m3">Phone Match</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CASE MODALS -->
+    <div class="modal" id="caseModal1">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('caseModal1')">&times;</button>
+            <div class="modal-section">
+                <h3 data-i18n="cs1_challenge">The Challenge</h3>
+                <p data-i18n="cs1_challenge_text">A Dubai real estate agency was manually copying property data from 5 different listing sites. Their analyst spent 3+ hours every morning just collecting data — and it was always 1-2 days old by the time decisions were made. They were losing out on market moves.</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs1_solution">The Solution</h3>
+                <p data-i18n="cs1_solution_text">We built an automated scraper that pulls 500+ property transactions daily from DXBInteract. Data flows directly into their Google Sheets every morning at 7am. The system tracks price trends, capital appreciation by district, and compares against their portfolio.</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs1_results">The Results</h3>
+                <p data-i18n="cs1_results_text"><strong>3 hours/day freed up</strong> — analyst now focuses on strategy instead of data entry.</p>
+                <p data-i18n="cs1_results_text2"><strong>Market response time: 3 days → same day</strong> — they now spot price drops and opportunities in real-time.</p>
+                <p data-i18n="cs1_results_text3"><strong>$1.5K/month savings</strong> — no more manual tools or external data subscriptions.</p>
+                <p data-i18n="cs1_results_text4"><strong>Expanded to 3 new cities</strong> — same infrastructure, zero extra cost.</p>
+            </div>
+            <div class="modal-cta">
+                <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+                </a>
+                <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="modal_cta_email">Get a Quote</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="caseModal2">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('caseModal2')">&times;</button>
+            <div class="modal-section">
+                <h3 data-i18n="cs2_challenge">The Challenge</h3>
+                <p data-i18n="cs2_challenge_text">An e-commerce SaaS was trying to break into the Amazon seller market but had no buyer list. Sales team was manually searching G2, Twitter, and LinkedIn — painfully slow and incomplete. They needed 6,700 qualified seller contacts fast.</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs2_solution">The Solution</h3>
+                <p data-i18n="cs2_solution_text">We scraped 6,700 Amazon sellers with 100+ monthly sales, extracted emails from their brand websites and LinkedIn profiles, and verified every address. 89% email validity — vs 40% from previous vendors.</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs2_results">The Results</h3>
+                <p data-i18n="cs2_results_text"><strong>Cold email campaign launched in 1 week</strong> — not months.</p>
+                <p data-i18n="cs2_results_text2"><strong>2.1% conversion to demo</strong> — 3× their typical vendor's conversion rate.</p>
+                <p data-i18n="cs2_results_text3"><strong>12x ROI</strong> — within 3 months, 140 demos booked, 12 converted to contracts.</p>
+                <p data-i18n="cs2_results_text4">Cost: one-time payment. No ongoing subscriptions.</p>
+            </div>
+            <div class="modal-cta">
+                <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+                </a>
+                <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="modal_cta_email">Get a Quote</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="caseModal3">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('caseModal3')">&times;</button>
+            <div class="modal-section">
+                <h3 data-i18n="cs3_challenge">The Challenge</h3>
+                <p data-i18n="cs3_challenge_text">A venture capital fund in Berlin was missing deal flow. By the time founders appeared on Crunchbase, the best deals were already funded by competitors. They needed early signals — 2-3 weeks before public announcements.</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs3_solution">The Solution</h3>
+                <p data-i18n="cs3_solution_text">We built a custom Twitter/X monitoring bot that tracks fundraising signals: job postings, founder announcements, tech pivots, hiring sprees. The bot extracts 4,800+ founder profiles, enriches with company data, and delivers a daily list of hot prospects.</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs3_results">The Results</h3>
+                <p data-i18n="cs3_results_text"><strong>Q1: 12 startups found before Crunchbase</strong> — 3 are now in their portfolio with significant follow-on investment.</p>
+                <p data-i18n="cs3_results_text2"><strong>173 founder responses</strong> to outreach (3.6% response rate on Twitter DMs).</p>
+                <p data-i18n="cs3_results_text3"><strong>38 meetings booked</strong> — all from early-stage founders ready to pitch.</p>
+                <p data-i18n="cs3_results_text4">Pays for itself with one deal closed.</p>
+            </div>
+            <div class="modal-cta">
+                <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+                </a>
+                <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="modal_cta_email">Get a Quote</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="caseModal4">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('caseModal4')">&times;</button>
+            <div class="modal-section">
+                <h3 data-i18n="cs4_challenge">The Challenge</h3>
+                <p data-i18n="cs4_challenge_text">An HR-Tech SaaS needed to land 50 enterprise deals in Q2. Their sales team had no qualified lead list. Building one manually from LinkedIn would take 4 weeks.</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs4_solution">The Solution</h3>
+                <p data-i18n="cs4_solution_text">We scraped 3,200 HR Directors from LinkedIn (using Sales Navigator data). Segmented by company size and recent activity. Built a personalized cold email sequence based on their recent LinkedIn posts (mentions of "hiring", "culture", "remote work").</p>
+            </div>
+            <div class="modal-section">
+                <h3 data-i18n="cs4_results">The Results</h3>
+                <p data-i18n="cs4_results_text"><strong>8.2% reply rate</strong> — 2-3× industry standard for cold email.</p>
+                <p data-i18n="cs4_results_text2"><strong>24 meetings in month 1</strong> — 4 converted to demos, 2 to pilots.</p>
+                <p data-i18n="cs4_results_text3"><strong>$180K pipeline value</strong> — from a single list.</p>
+                <p data-i18n="cs4_results_text4">List delivered in 5 days. Payback: 3 weeks.</p>
+            </div>
+            <div class="modal-cta">
+                <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    <span data-i18n="modal_cta_tg">Discuss Your Project</span>
+                </a>
+                <a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="modal_cta_email">Get a Quote</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="caseModal5">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('caseModal5')">&times;</button>
+            <div class="modal-section"><h3 data-i18n="cs5_challenge">The Challenge</h3><p data-i18n="cs5_challenge_text">A payment processor expanding into Germany, UK, Netherlands had zero CFO contact list. VP of Sales: "We need 8 deals by Q3 or we miss revenue targets."</p></div>
+            <div class="modal-section"><h3 data-i18n="cs5_solution">The Solution</h3><p data-i18n="cs5_solution_text">Multi-source database: LinkedIn + Crunchbase + local directories. Targeted CFOs at 200-2000 employee companies. Personalized by tech stack (Stripe users, PayPal competitors).</p></div>
+            <div class="modal-section"><h3 data-i18n="cs5_results">The Results</h3><p data-i18n="cs5_results_text"><strong>5,400 qualified contacts</strong> in 3 countries, 7 days.</p><p data-i18n="cs5_results_text2"><strong>11% reply rate</strong> vs 2% industry avg.</p><p data-i18n="cs5_results_text3"><strong>42 meetings, 8 pilots</strong> by Q3.</p><p data-i18n="cs5_results_text4">$2.8M ARR. Payback: 2 deals.</p></div>
+            <div class="modal-cta"><a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span data-i18n="modal_cta_tg">Discuss</span></a><a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span data-i18n="modal_cta_email">Quote</span></a></div>
+        </div>
+    </div>
+
+    <div class="modal" id="caseModal6">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('caseModal6')">&times;</button>
+            <div class="modal-section"><h3 data-i18n="cs6_challenge">The Challenge</h3><p data-i18n="cs6_challenge_text">Analytics SaaS losing to competitor. Sales team had no way to find companies using competitor's product. How do you identify switch targets?</p></div>
+            <div class="modal-section"><h3 data-i18n="cs6_solution">The Solution</h3><p data-i18n="cs6_solution_text">Identified 2,300 companies via G2 reviews, Twitter mentions of competitor features, job postings listing the tool. Built "switch" campaign with ROI comparisons and customer success stories.</p></div>
+            <div class="modal-section"><h3 data-i18n="cs6_results">The Results</h3><p data-i18n="cs6_results_text"><strong>19 demos</strong> from existing competitor users.</p><p data-i18n="cs6_results_text2"><strong>7 closed deals</strong> worth $280K ACV switching from competitor.</p><p data-i18n="cs6_results_text3"><strong>3.8% conversion</strong> vs 0.2% cold average (18× higher).</p><p data-i18n="cs6_results_text4">First deal in 6 weeks. Self-funded acquisition cost.</p></div>
+            <div class="modal-cta"><a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span data-i18n="modal_cta_tg">Discuss</span></a><a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span data-i18n="modal_cta_email">Quote</span></a></div>
+        </div>
+    </div>
+
+    <div class="modal" id="caseModal7">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('caseModal7')">&times;</button>
+            <div class="modal-section"><h3 data-i18n="cs7_challenge">The Challenge</h3><p data-i18n="cs7_challenge_text">iGaming affiliate network wanted high-value partners: operators and game providers with real revenue. Needed verified contacts for CEOs, CPOs, Affiliate Managers at Betsson, 888, Parimatch, 50+ major operators.</p></div>
+            <div class="modal-section"><h3 data-i18n="cs7_solution">The Solution</h3><p data-i18n="cs7_solution_text">Verified LinkedIn database of 2,000+ iGaming professionals. Segmented by role, company, geography (Malta, UK, Eastern Europe, Latam). Email enrichment (65%) and phone (30%) for premium targeting.</p></div>
+            <div class="modal-section"><h3 data-i18n="cs7_results">The Results</h3><p data-i18n="cs7_results_text"><strong>2,000+ verified profiles</strong> all active, current employment confirmed.</p><p data-i18n="cs7_results_text2"><strong>65% email match</strong> work emails, not company addresses.</p><p data-i18n="cs7_results_text3"><strong>30% phone coverage</strong> direct lines.</p><p data-i18n="cs7_results_text4">3 partnership deals in 2 months. Annual updates available.</p></div>
+            <div class="modal-cta"><a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span data-i18n="modal_cta_tg">Discuss</span></a><a href="mailto:trafficlionen@gmail.com" class="quick-btn quick-btn-email"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span data-i18n="modal_cta_email">Quote</span></a></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+    <div class="section-header fade-up">
+        <div class="section-tag" data-i18n="team_tag">Our Team</div>
+        <h2 data-i18n="team_h2">The People Behind Your Pipeline</h2>
+    </div>
+    <div class="team-grid">
+        <div class="team-card fade-up">
+            <div class="team-avatar avatar-1"><img src="img/team/oleg-morenko.jpg" alt="Oleg Marenko"></div>
+            <h3>Oleg Marenko</h3>
+            <div class="team-role" data-i18n="t1_role">Sales & Business Development Lead</div>
+            <p class="team-bio" data-i18n="t1_bio">10+ years closing B2B deals and building growth pipelines. Expert in cold outreach, account management, and negotiation across Real Estate, E-Commerce, and SaaS. Drives revenue through strategic partnerships and high-velocity sales execution.</p>
+            <div class="team-skills">
+                <span class="team-skill">Cold Email</span>
+                <span class="team-skill">B2B Sales</span>
+                <span class="team-skill">Lead Generation</span>
+                <span class="team-skill">Negotiation</span>
+                <span class="team-skill">Sales Strategy</span>
+                <span class="team-skill">CRM</span>
+            </div>
+        </div>
+        <div class="team-card fade-up">
+            <div class="team-avatar avatar-2"><img src="img/team/sarah-chen.png" alt="Sarah Chen"></div>
+            <h3>Sarah Chen</h3>
+            <div class="team-role" data-i18n="t2_role">Outreach & Sales Operations</div>
+            <p class="team-bio" data-i18n="t2_bio">Expert in scaling cold outreach campaigns and sales operations. Manages multi-channel prospecting, email deliverability, and CRM workflows. Previously optimized go-to-market for two Y Combinator startups.</p>
+            <div class="team-skills">
+                <span class="team-skill">Python</span>
+                <span class="team-skill">Bots & Automation</span>
+                <span class="team-skill">Scraping</span>
+                <span class="team-skill">CRM Integration</span>
+                <span class="team-skill">Data Pipelines</span>
+                <span class="team-skill">APIs</span>
+            </div>
+        </div>
+        <div class="team-card fade-up">
+            <div class="team-avatar avatar-4"><img src="img/team/elena-novak.png" alt="Elena Novak"></div>
+            <h3>Elena Novak</h3>
+            <div class="team-role" data-i18n="t4_role">Lead Developer & Automation Engineer</div>
+            <p class="team-bio" data-i18n="t4_bio">Full-stack Python developer architecting custom bots, scrapers, and CRM integrations. Built Telegram bots with 50K+ users. Specializes in complex data extraction workflows and enterprise automation solutions.</p>
+            <div class="team-skills">
+                <span class="team-skill">Cold Outreach</span>
+                <span class="team-skill">Email Campaigns</span>
+                <span class="team-skill">CRM Management</span>
+                <span class="team-skill">Sales Ops</span>
+                <span class="team-skill">Copywriting</span>
+                <span class="team-skill">Pipeline Management</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--bg-dark)">
+    <div class="section-header fade-up">
+        <div class="section-tag" data-i18n="test_tag">Testimonials</div>
+        <h2 data-i18n="test_h2">What Clients Say</h2>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card fade-up">
+            <p class="testimonial-text" data-i18n="rev1">Our analyst used to spend 3 hours every morning pulling data from DXBInteract. Now 500+ properties with transaction history appear in our Google Sheet at 7am automatically. Market reaction time dropped from 3 days to same-day. We've since added 3 more cities — same setup, zero extra cost.</p>
+            <div class="testimonial-author"><div class="testimonial-avatar avatar-1">AR</div><div class="testimonial-info"><h4>Ahmed Rashid</h4><p>Head of Analytics, Gulf Properties (Dubai)</p></div></div>
+        </div>
+        <div class="testimonial-card fade-up">
+            <p class="testimonial-text" data-i18n="rev2">One quarter with the Twitter bot: 12 startups found before they appeared on Crunchbase — 3 are now in our portfolio. The enrichment pipeline saves my analysts 15+ hours/week on company research. We paid once. No retainer, no monthly bill.</p>
+            <div class="testimonial-author"><div class="testimonial-avatar avatar-2">KL</div><div class="testimonial-info"><h4>Kate Liu</h4><p>Partner, Meridian Ventures (Berlin)</p></div></div>
+        </div>
+        <div class="testimonial-card fade-up">
+            <p class="testimonial-text" data-i18n="rev3">Tested 4 lead gen vendors over 2 years. Email validity from others: 35–50%. TrafficLions first batch: 89% valid on 6,700 records, delivered in 3 days. We launched the campaign that same week. Conversion to demo: 2.1% — three times our previous vendor. No subscriptions, no lock-in.</p>
+            <div class="testimonial-author"><div class="testimonial-avatar avatar-3">DP</div><div class="testimonial-info"><h4>Daniel Park</h4><p>CEO, SellerKit (E-Commerce SaaS)</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="section-header fade-up">
+        <div class="section-tag" data-i18n="contact_tag">Get Started</div>
+        <h2 data-i18n="contact_h2">Let's Build Your Pipeline</h2>
+        <p data-i18n="contact_p">Tell us about your business. Free consultation, no obligations.</p>
+    </div>
+    <div class="quick-contact fade-up">
+        <p class="quick-contact-label" data-i18n="qc_or">Or reach us directly — we respond faster:</p>
+        <div class="quick-contact-btns">
+            <a href="https://t.me/TrafficLion" target="_blank" class="quick-btn quick-btn-tg">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <span data-i18n="qc_tg">Write on Telegram</span>
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trafficlionen@gmail.com" target="_blank" class="quick-btn quick-btn-email">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span data-i18n="qc_email">Send Email</span>
+            </a>
+        </div>
+    </div>
+    <div class="contact-divider fade-up"><span data-i18n="qc_divider">or fill the form</span></div>
+    <div class="contact-wrapper fade-up">
+        <div class="contact-form">
+            <form id="leadForm" action="https://formspree.io/f/xlgokvad" method="POST">
+                <div class="form-grid">
+                    <div class="form-group"><label data-i18n="f_name">Your Name</label><input type="text" name="name" required placeholder="John Smith"></div>
+                    <div class="form-group"><label data-i18n="f_email">Work Email</label><input type="email" name="email" required placeholder="john@company.com"></div>
+                    <div class="form-group"><label data-i18n="f_company">Company</label><input type="text" name="company" placeholder="Acme Inc."></div>
+                    <div class="form-group">
+                        <label data-i18n="f_service">Service Needed</label>
+                        <select name="service" required>
+                            <option value="" disabled selected data-i18n="f_select">Select</option>
+                            <option value="real-estate">Real Estate Data</option>
+                            <option value="ecommerce">E-Commerce Scraping</option>
+                            <option value="database">B2B Database</option>
+                            <option value="outreach">Cold Email Outreach</option>
+                            <option value="software">Custom Software / Bot</option>
+                            <option value="full">Full Lead Generation</option>
+                            <option value="consultation">Free Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width"><label data-i18n="f_message">Tell Us About Your Goals</label><textarea name="message" placeholder="What data do you need? What industry? How many leads per month?"></textarea></div>
+                </div>
+                <button type="submit" class="form-submit" data-i18n="f_submit">Send Request &rarr;</button>
+                <p class="form-note" data-i18n="f_note">We respond within 24 hours. No spam.</p>
+            </form>
+            <div class="form-success" id="formSuccess"><div class="check">&#10003;</div><h3 data-i18n="f_ok_h">Message Sent!</h3><p data-i18n="f_ok_p">We'll get back to you within 24 hours.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-left"><div class="logo">TrafficLions</div><p>&copy; 2026 TrafficLions. All rights reserved.</p></div>
+        <div class="footer-links">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trafficlionen@gmail.com" target="_blank"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>trafficlionen@gmail.com</a>
+            <a href="https://t.me/TrafficLion" target="_blank"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+// NAV
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>50));
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('active'));
+navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>navLinks.classList.remove('active')));
+
+// MOBILE LANG
+const mq=window.matchMedia('(max-width:768px)');
+function checkMobile(e){document.getElementById('mobileLang').style.display=e.matches?'flex':'none'}
+mq.addEventListener('change',checkMobile);checkMobile(mq);
+
+// ANIMATIONS
+const observer=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// INDUSTRY TABS
+document.querySelectorAll('.ind-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+        document.querySelectorAll('.ind-tab').forEach(t=>t.classList.remove('active'));
+        document.querySelectorAll('.ind-content').forEach(c=>c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('ind-'+tab.dataset.ind).classList.add('active');
+    });
+});
+
+// FORM
+const form=document.getElementById('leadForm');
+const btn=form.querySelector('.form-submit');
+if(localStorage.getItem('tl_submitted')){
+    btn.textContent='Already sent';btn.disabled=true;
+    btn.style.opacity='0.5';btn.style.cursor='not-allowed';
+}
+form.addEventListener('submit',async e=>{
+    e.preventDefault();btn.textContent='Sending...';btn.disabled=true;
+    try{const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+    if(r.ok){localStorage.setItem('tl_submitted','1');form.style.display='none';document.getElementById('formSuccess').classList.add('show')}else{btn.textContent='Error. Try again.';btn.disabled=false}}
+    catch(err){btn.textContent='Error. Try again.';btn.disabled=false}
+});
+
+// TRANSLATIONS
+const T={
+en:{nav_industries:"Industries",nav_services:"Services",nav_cases:"Cases",nav_team:"Team",nav_cta:"Get Started",hero_badge:"Accepting new clients",hero_h1:'Your Next 1,000 Clients. <span class="highlight">Found, Verified, Delivered.</span>',hero_p:"Web scraping, verified databases, cold email outreach, and custom automation for Real Estate, E-Commerce, and B2B companies. One-time setup, daily results.",hero_btn1:"Free Consultation",hero_btn2:"Explore Solutions",stat_leads:"Leads Delivered",stat_accuracy:"Data Accuracy",stat_clients:"Clients Served",stat_sub:"No Subscriptions",ind_tag:"Industries",ind_h2:"Solutions Tailored to Your Industry",ind_p:"We build custom data collection and lead generation systems for specific business verticals",tab_re:"Real Estate",tab_ec:"E-Commerce",tab_b2b:"B2B Lead Gen",tab_sw:"Custom Software",re_h3:"Real Estate Intelligence",re_p:"Automated property data collection, market monitoring, and competitor analysis. Stop copying data manually — get real-time insights delivered to your spreadsheet every day.",ec_h3:"E-Commerce Data & Automation",ec_p:"Monitor competitor prices, track product availability, and build seller databases from Amazon, eBay, Shopify stores, and any marketplace.",b2b_h3:"B2B Lead Generation",b2b_p:"Multi-source prospecting from LinkedIn, Twitter/X, directories, and industry platforms. Verified databases and cold email campaigns that deliver meetings to your calendar.",sw_h3:"Custom Software & Bots",sw_p:"Python-powered tools built for your specific workflow. Web scrapers, Telegram bots, CRM integrations, and data pipelines. One-time payment, no subscriptions.",sw_roi_h:"Why Custom Software?",sw_roi_1:"One-time payment",sw_roi_2:"Monthly fees",sw_roi_3:"Delivery",cases_tag:"Case Studies",cases_h2:"Results That Speak",cs7_h:"iGaming Industry \u2014 LinkedIn Database",cs7_p:"Built a verified LinkedIn contact database of iGaming professionals: CEOs, CPOs, Affiliate Managers, Heads of Product from Betsson, 888, Parimatch, SoftSwiss and 50+ operators. Geography: Malta, UK, Eastern Europe, Latam.",cs7_m1:"Profiles",cs7_m2:"Email Match",cs7_m3:"Phone Match",team_tag:"Our Team",team_h2:"The People Behind Your Pipeline",t1_role:"Founder & CEO",t1_bio:"10+ years in data engineering and B2B growth. Built automated data pipelines and lead generation systems for 60+ companies across Real Estate, E-Commerce, and SaaS. Python expert with a passion for turning raw data into revenue.",t2_role:"Head of Data Engineering",t2_bio:"Python expert specializing in large-scale web scraping, API integrations, and data pipelines. Previously built data infrastructure at two Y Combinator startups.",t3_role:"Outreach & Deliverability Expert",t3_bio:"200+ cold email campaigns managed. Expert in email infrastructure, copywriting, and inbox placement optimization across SaaS, FinTech, and Real Estate sectors.",t4_role:"Automation & Bot Developer",t4_bio:"Full-stack Python developer creating custom bots, scrapers, and CRM integrations. Telegram bots with 50K+ users. Complex data extraction workflows for enterprise clients.",test_tag:"Testimonials",test_h2:"What Clients Say",contact_tag:"Get Started",contact_h2:"Let\u2019s Build Your Pipeline",contact_p:"Tell us about your business. Free consultation, no obligations.",f_name:"Your Name",f_email:"Work Email",f_company:"Company",f_service:"Service Needed",f_select:"Select",f_message:"Tell Us About Your Goals",f_submit:"Send Request \u2192",f_note:"We respond within 24 hours. No spam.",f_ok_h:"Message Sent!",f_ok_p:"We\u2019ll get back to you within 24 hours.",qc_or:"Or reach us directly \u2014 we respond faster:",qc_tg:"Write on Telegram",qc_email:"Send Email",qc_divider:"or fill the form",cs1_h:"Dubai Agency \u2014 Market Intelligence",cs1_p:"Built automated scraper collecting 500+ property transactions daily from DXBInteract. Real-time Google Sheets dashboard with price trends, capital appreciation, and area analytics.",cs1_m1:"Properties/day",cs1_m2:"Saved/month",cs1_m3:"Payback",cs2_h:"Amazon Seller Acquisition Campaign",cs2_p:"Scraped 6,700 Amazon sellers with 100+ monthly sales, extracted contacts from brand sites and LinkedIn. Cold email campaign with 89% email validity and 12x ROI.",cs2_m1:"Sellers",cs2_m2:"Email Valid",cs2_m3:"ROI",cs3_h:"VC Fund \u2014 Twitter Deal Flow",cs3_p:"Custom bot monitoring Twitter/X for founder fundraising signals. Extracted 4,800+ profiles, enriched with company data. 38 meetings booked in first quarter.",cs3_m1:"Founders",cs3_m2:"Responded",cs3_m3:"Meetings",cs4_h:"HR Platform \u2014 LinkedIn Outreach",cs4_p:"Built database of 3,200 HR Directors via LinkedIn. Personalized cold email sequence based on recent LinkedIn posts. 8.2% reply rate, 24 meetings in first month.",cs4_m1:"Contacts",cs4_m2:"Meetings",cs4_m3:"Reply Rate",cs5_h:"Payment Startup \u2014 European Expansion",cs5_p:"Multi-source database (LinkedIn + Crunchbase + local directories) of CFOs across Germany, UK, Netherlands. Personalized by company tech stack. 11% reply rate.",cs5_m1:"Contacts",cs5_m2:"Meetings",cs5_m3:"Reply Rate",cs6_h:"Analytics Tool \u2014 Competitor Poaching",cs6_p:"Identified 2,300 companies using competitor's product via G2 reviews, Twitter mentions, and job postings. Targeted switch campaigns resulted in 7 closed deals.",cs6_m1:"Companies",cs6_m2:"Demos",cs6_m3:"Deals Closed",rev1:"Our analyst used to spend 3 hours every morning pulling data from DXBInteract. Now 500+ properties with transaction history appear in our Google Sheet at 7am automatically. Market reaction time dropped from 3 days to same-day. We\u2019ve since added 3 more cities \u2014 same setup, zero extra cost.",rev2:"One quarter with the Twitter bot: 12 startups found before they appeared on Crunchbase \u2014 3 are now in our portfolio. The enrichment pipeline saves my analysts 15+ hours/week on company research. We paid once. No retainer, no monthly bill.",rev3:"Tested 4 lead gen vendors over 2 years. Email validity from others: 35\u201350%. TrafficLions first batch: 89% valid on 6,700 records, delivered in 3 days. We launched the campaign that same week. Conversion to demo: 2.1% \u2014 three times our previous vendor. No subscriptions, no lock-in.",modal_cta_tg:"Discuss Your Project",modal_cta_email:"Get a Quote",cs1_challenge:"The Challenge",cs1_challenge_text:"A Dubai real estate agency manually copied property data from 5 sites. Analyst spent 3+ hours daily, data was 1-2 days old. Losing market moves.",cs1_solution:"The Solution",cs1_solution_text:"Automated scraper: 500+ daily transactions from DXBInteract. Data flows to Google Sheets at 7am. Real-time price trends and district comparisons.",cs1_results:"The Results",cs1_results_text:"3 hours/day freed up \u2014 strategy focus.",cs1_results_text2:"Market response: 3 days \u2192 same day.",cs1_results_text3:"$1.5K/month savings.",cs1_results_text4:"Expanded to 3 cities, zero extra cost.",cs2_challenge:"The Challenge",cs2_challenge_text:"E-commerce SaaS needed 6,700 Amazon seller contacts. Manual search: slow, incomplete.",cs2_solution:"The Solution",cs2_solution_text:"Scraped 6,700 sellers with 100+ monthly sales. Emails from brand sites and LinkedIn. 89% validity verified.",cs2_results:"The Results",cs2_results_text:"Campaign launched in 1 week.",cs2_results_text2:"2.1% demo conversion (3× vendor avg).",cs2_results_text3:"12x ROI: 140 demos, 12 contracts.",cs2_results_text4:"One-time payment, no subscriptions.",cs3_challenge:"The Challenge",cs3_challenge_text:"VC fund missing deal flow. By Crunchbase launch, competitors already funded. Needed 2-3 week early signals.",cs3_solution:"The Solution",cs3_solution_text:"Twitter/X bot tracking: fundraising signals, job posts, founder announces. 4,800+ profiles daily list.",cs3_results:"The Results",cs3_results_text:"Q1: 12 startups pre-Crunchbase (3 in portfolio).",cs3_results_text2:"173 founder responses (3.6% DM rate).",cs3_results_text3:"38 meetings booked.",cs3_results_text4:"Self-funds with 1 closed deal.",cs4_challenge:"The Challenge",cs4_challenge_text:"HR-Tech SaaS needed 50 enterprise deals Q2. No list. Manual build: 4 weeks.",cs4_solution:"The Solution",cs4_solution_text:"3,200 HR Directors from LinkedIn. Segmented by company size. Personalized by their posts (hiring, culture, remote).",cs4_results:"The Results",cs4_results_text:"8.2% reply rate (2-3× industry std).",cs4_results_text2:"24 meetings month 1 (4 demos, 2 pilots).",cs4_results_text3:"$180K pipeline from single list.",cs4_results_text4:"Delivered 5 days, payback 3 weeks.",cs5_challenge:"The Challenge",cs5_challenge_text:"Payment processor EU expansion: zero CFO list. 'Need 8 deals Q3 or miss targets.'",cs5_solution:"The Solution",cs5_solution_text:"LinkedIn + Crunchbase + local dirs. 200-2000 employee companies. Personalized by tech stack.",cs5_results:"The Results",cs5_results_text:"5,400 contacts, 3 countries, 7 days.",cs5_results_text2:"11% reply rate vs 2% avg.",cs5_results_text3:"42 meetings, 8 pilots Q3.",cs5_results_text4:"$2.8M ARR, payback 2 deals.",cs6_challenge:"The Challenge",cs6_challenge_text:"Analytics SaaS losing to competitor. How identify companies using competitor's product?",cs6_solution:"The Solution",cs6_solution_text:"2,300 companies via G2, Twitter, job posts. 'Switch' campaign with ROI comparisons and case studies.",cs6_results:"The Results",cs6_results_text:"19 demos from competitor users.",cs6_results_text2:"7 deals at $280K ACV (switching).",cs6_results_text3:"3.8% vs 0.2% avg (18× higher).",cs6_results_text4:"First deal 6 weeks, self-funded cost.",cs7_challenge:"The Challenge",cs7_challenge_text:"iGaming affiliate network: need partners (operators, game providers). Verified contacts for CEOs, CPOs, Affiliate Mgrs at Betsson, 888, Parimatch, 50+ operators.",cs7_solution:"The Solution",cs7_solution_text:"2,000+ iGaming professionals on LinkedIn. Segmented by role, company, region. Email (65%) and phone (30%) enrichment.",cs7_results:"The Results",cs7_results_text:"2,000+ verified profiles, active, current.",cs7_results_text2:"65% email match (work emails).",cs7_results_text3:"30% phone coverage (direct lines).",cs7_results_text4:"3 partnerships in 2 months. Annual updates.",ind_learn_more:"Learn More",ind_re_challenge:"The Challenge",ind_re_challenge_text:"Real estate professionals waste hours daily copying property listings from multiple sites into spreadsheets. Market intelligence is always 1-2 days behind. Competitive analysis happens manually. You're missing deals and market signals because your data is stale.",ind_re_solution:"Our Solution",ind_re_solution_text:"We build automated scrapers that pull property data from all major platforms daily. Your data flows into Google Sheets every morning with complete listings, prices, specifications, and transaction history. You get real-time price trends, capital appreciation tracking, and competitor monitoring — all hands-free.",ind_re_results:"What You Get",ind_re_results_text:"100-1000 properties/day automated — complete market coverage in one spreadsheet.",ind_re_results_text2:"40+ hours freed monthly — your analyst focuses on strategy, not data entry.",ind_re_results_text3:"Real-time price intelligence — spot market moves before competitors.",ind_re_results_text4:"Verified agent & developer databases — enrich contacts with emails and phones for outreach campaigns.",ind_ec_challenge:"The Challenge",ind_ec_challenge_text:"E-commerce teams spend hours daily monitoring competitor prices across Amazon, eBay, Shopify. Manual pricing adjustments are slow. You don't have verified seller contact lists for partnerships. Stock alerts come too late.",ind_ec_solution:"Our Solution",ind_ec_solution_text:"We extract seller data from Amazon, eBay, Etsy, and Shopify with automated price monitoring. Get daily competitor price updates, stock availability alerts, and review analytics. Build verified B2B seller databases with extracted emails and revenue data.",ind_ec_results:"What You Get",ind_ec_results_text:"Real-time competitor price tracking — adjust your strategy before market shifts.",ind_ec_results_text2:"20+ hours saved monthly — eliminate manual price monitoring workflows.",ind_ec_results_text3:"6,000+ verified seller contacts — with emails, revenue data, and review metrics for outreach.",ind_ec_results_text4:"89%+ email validity — cold email campaigns with 10x better deliverability.",ind_b2b_challenge:"The Challenge",ind_b2b_challenge_text:"B2B sales teams spend days building prospect lists from LinkedIn, spending money on subscribers, and getting outdated contacts. Cold email campaigns fail because data quality is poor. You need 3,000+ qualified decision-maker contacts fast.",ind_b2b_solution:"Our Solution",ind_b2b_solution_text:"We extract decision-makers from LinkedIn, Twitter, directories, and Crunchbase with ICP-based filtering. Every contact is verified with email (97%+ validity), enriched with phone, company data, tech stack, and revenue signals. We handle domain warming, SPF/DKIM setup, and personalized sequence infrastructure.",ind_b2b_results:"What You Get",ind_b2b_results_text:"3,000-10,000 verified leads — by job title, company size, industry, and location.",ind_b2b_results_text2:"97%+ email accuracy — cold email campaigns with industry-leading reply rates.",ind_b2b_results_text3:"30+ hours saved monthly — no more LinkedIn scraping or list building.",ind_b2b_results_text4:"Complete outreach infrastructure — warming, sequence templates, and analytics reports included.",ind_sw_challenge:"The Challenge",ind_sw_challenge_text:"Generic SaaS tools don't fit your unique workflow. You need custom scrapers, data pipelines, and bot integrations but they're expensive and take months to build. Offshore teams deliver poor quality.",ind_sw_solution:"Our Solution",ind_sw_solution_text:"We build custom Python tools for your exact workflow. Web scrapers for any website, Telegram/Discord bots for notifications and data delivery, CRM integrations with Salesforce/HubSpot/Pipedrive. One-time payment, no monthly subscriptions.",ind_sw_results:"What You Get",ind_sw_results_text:"Custom-built tools in 2-4 weeks — not months of waiting.",ind_sw_results_text2:"One-time payment, zero monthly fees — build it once, run forever.",ind_sw_results_text3:"JavaScript rendering & schedule automation — handles complex websites and daily runs.",ind_sw_results_text4:"Google Sheets, API, database integrations — results delivered to your preferred system."},
+ru:{nav_industries:"Индустрии",nav_services:"Услуги",nav_cases:"Кейсы",nav_team:"Команда",nav_cta:"Начать",hero_badge:"Принимаем новых клиентов",hero_h1:'Ваши следующие 1000 клиентов. <span class="highlight">Найдём. Проверим. Доставим.</span>',hero_p:"Веб-скрейпинг, верифицированные базы, cold email и автоматизация на Python для недвижимости, e-commerce и B2B. Разовая настройка, ежедневные результаты.",hero_btn1:"Бесплатная консультация",hero_btn2:"Решения",stat_leads:"Лидов доставлено",stat_accuracy:"Точность данных",stat_clients:"Клиентов",stat_sub:"Без подписок",ind_tag:"Индустрии",ind_h2:"Решения для вашей отрасли",ind_p:"Создаём системы сбора данных и лидогенерации под конкретные бизнес-вертикали",tab_re:"Недвижимость",tab_ec:"E-Commerce",tab_b2b:"B2B лидогенерация",tab_sw:"Софт и боты",re_h3:"Аналитика недвижимости",re_p:"Автоматизированный сбор данных о недвижимости, мониторинг рынка и анализ конкурентов. Перестаньте копировать данные вручную — получайте аналитику в таблицу каждое утро.",ec_h3:"Данные и автоматизация для E-Commerce",ec_p:"Мониторинг цен конкурентов, отслеживание наличия товаров и базы продавцов с Amazon, eBay, Shopify и любых маркетплейсов.",b2b_h3:"B2B лидогенерация",b2b_p:"Многоканальный поиск потенциальных клиентов через LinkedIn, Twitter/X, каталоги и отраслевые платформы. Верифицированные базы и cold email кампании, которые приносят встречи.",sw_h3:"Кастомный софт и боты",sw_p:"Инструменты на Python под ваш рабочий процесс. Парсеры, Telegram-боты, интеграции с CRM и дата-пайплайны. Разовая оплата, без подписок.",sw_roi_h:"Почему кастомный софт?",sw_roi_1:"Разовая оплата",sw_roi_2:"Ежемесячных платежей",sw_roi_3:"Доставка",cases_tag:"Кейсы",cases_h2:"Результаты говорят сами",cs7_h:"iGaming индустрия \u2014 база LinkedIn",cs7_p:"Создали верифицированную базу 2000+ iGaming специалистов: CEO, CPO, Affiliate Manager, Head of Product из Betsson, 888, Parimatch, SoftSwiss и 50+ операторов. Охват: Мальта, Великобритания, Восточная Европа, Latam.",cs7_m1:"Профилей",cs7_m2:"Email совпадений",cs7_m3:"Телефонов",team_tag:"Команда",team_h2:"Люди за вашим пайплайном",t1_role:"Основатель и CEO",t1_bio:"10+ лет в дата-инжиниринге и B2B продажах. Создал автоматизированные дата-пайплайны и системы лидогенерации для 60+ компаний в сфере недвижимости, e-commerce и SaaS. Эксперт Python.",t2_role:"Руководитель Data Engineering",t2_bio:"Эксперт Python по крупномасштабному парсингу, интеграции API и дата-пайплайнам. Ранее строил дата-инфраструктуру в двух стартапах Y Combinator.",t3_role:"Эксперт по аутричу и доставляемости",t3_bio:"Управлял 200+ cold email кампаниями. Эксперт по email-инфраструктуре, копирайтингу и оптимизации доставки в SaaS, FinTech и недвижимости.",t4_role:"Разработчик автоматизации и ботов",t4_bio:"Full-stack разработчик на Python: боты, парсеры, CRM-интеграции. Telegram-боты с 50K+ пользователей. Комплексные дата-пайплайны для enterprise клиентов.",test_tag:"Отзывы",test_h2:"Что говорят клиенты",contact_tag:"Начать",contact_h2:"Построим ваш пайплайн",contact_p:"Расскажите о бизнесе. Бесплатная консультация, без обязательств.",f_name:"Ваше имя",f_email:"Рабочий email",f_company:"Компания",f_service:"Нужная услуга",f_select:"Выберите",f_message:"Расскажите о ваших целях",f_submit:"Отправить заявку \u2192",f_note:"Отвечаем в течение 24 часов.",f_ok_h:"Сообщение отправлено!",f_ok_p:"Свяжемся в течение 24 часов.",qc_or:"Или пишите напрямую \u2014 отвечаем быстрее:",qc_tg:"Написать в Telegram",qc_email:"Отправить письмо",qc_divider:"или заполните форму",cs1_h:"Агентство в Дубае \u2014 Рыночная аналитика",cs1_p:"Создали автоматический парсер сбора 500+ транзакций с недвижимостью в день с DXBInteract. Дашборд в Google Sheets с трендами цен, доходностью и аналитикой районов в реальном времени.",cs1_m1:"Объектов/день",cs1_m2:"Экономия/месяц",cs1_m3:"Окупаемость",cs2_h:"Кампания привлечения Amazon продавцов",cs2_p:"Собрали 6,700 продавцов Amazon с 100+ продаж в месяц, нашли контакты через сайты брендов и LinkedIn. Cold email кампания с 89% валидностью email и ROI 12x.",cs2_m1:"Продавцов",cs2_m2:"Валидность email",cs2_m3:"ROI",cs3_h:"VC фонд \u2014 Twitter Deal Flow",cs3_p:"Кастомный бот мониторинга Twitter/X по сигналам фандрейзинга фаундеров. Извлекли 4,800+ профилей, обогатили данными о компании. 38 встреч за первый квартал.",cs3_m1:"Фаундеров",cs3_m2:"Ответили",cs3_m3:"Встреч",cs4_h:"HR платформа \u2014 Аутрич через LinkedIn",cs4_p:"Собрали базу 3,200 HR Directors через LinkedIn. Персонализированная cold email последовательность на основе недавних постов. Ответов 8.2%, 24 встречи за первый месяц.",cs4_m1:"Контактов",cs4_m2:"Встреч",cs4_m3:"Ответов",cs5_h:"Payment стартап \u2014 Выход на Европу",cs5_p:"Многоканальная база (LinkedIn + Crunchbase + каталоги) CFO в Германии, Великобритании, Нидерландах. Персонализация по tech стеку. Ответов 11%.",cs5_m1:"Контактов",cs5_m2:"Встреч",cs5_m3:"Ответов",cs6_h:"Analytics Tool \u2014 Переманивание клиентов конкурента",cs6_p:"Определили 2,300 компаний, использующих продукт конкурента, через отзывы G2, Twitter и вакансии. Целевые кампании по переходу дали 7 закрытых сделок.",cs6_m1:"Компаний",cs6_m2:"Демо",cs6_m3:"Сделок",rev1:"Наш аналитик тратил 3 часа каждое утро на сбор данных с DXBInteract. Теперь 500+ сделок с историей транзакций появляются в Google Таблице в 7 утра автоматически. Время реакции на рынок сократилось с 3 дней до того же дня. Добавили ещё 3 города \u2014 без дополнительных затрат.",rev2:"Один квартал с Twitter ботом: 12 стартапов найдено до того, как они появились на Crunchbase \u2014 3 уже в нашем портфеле. Пайплайн экономит аналитикам 15+ часов в неделю. Заплатили один раз. Никаких ретейнеров и ежемесячных платежей.",rev3:"Протестировали 4 поставщика данных за 2 года. Средняя валидность email у других: 35\u201350%. TrafficLions первая партия: 89% валидных из 6,700 записей, доставка 3 дня. Запустили кампанию на той же неделе. Конверсия в демо: 2.1% \u2014 в три раза выше прошлого поставщика. Без подписок и ограничений.",ind_learn_more:"Подробнее",ind_re_challenge:"Проблема",ind_re_challenge_text:"Специалисты по недвижимости тратят часы на копирование объявлений с разных сайтов в таблицы. Рыночная информация всегда на 1-2 дня старая. Анализ конкурентов делается вручную. Вы теряете сделки из-за устаревших данных.",ind_re_solution:"Наше решение",ind_re_solution_text:"Мы создаём автоматизированные парсеры для сбора данных о недвижимости с основных платформ. Каждое утро в Google Sheets появляются полные объекты, цены, характеристики и историю транзакций. Вы получаете реальные тренды цен, отслеживание доходности и мониторинг конкурентов — всё автоматически.",ind_re_results:"Что вы получите",ind_re_results_text:"100-1000 объектов/день в автоматическом режиме — полное покрытие рынка в одной таблице.",ind_re_results_text2:"40+ часов свободно в месяц — аналитик сосредоточится на стратегии, а не на сборке данных.",ind_re_results_text3:"Ценовая разведка в реальном времени — видите тренды раньше конкурентов.",ind_re_results_text4:"Верифицированные базы агентов и застройщиков — контакты с email и телефонами для кампаний.",ind_ec_challenge:"Проблема",ind_ec_challenge_text:"E-commerce команды часы мониторят цены конкурентов на Amazon, eBay, Shopify. Ручная корректировка медленная. Нет списков проверенных продавцов для партнёрств. Уведомления о наличии приходят слишком поздно.",ind_ec_solution:"Наше решение",ind_ec_solution_text:"Мы извлекаем данные о продавцах с Amazon, eBay, Etsy, Shopify с автоматическим мониторингом цен. Получайте ежедневные обновления цен, уведомления о наличии и аналитику отзывов. Создавайте проверенные B2B базы продавцов с email и данными доходов.",ind_ec_results:"Что вы получите",ind_ec_results_text:"Отслеживание цен конкурентов в реальном времени — меняйте стратегию раньше рынка.",ind_ec_results_text2:"20+ часов экономии в месяц — избавитесь от ручного мониторинга.",ind_ec_results_text3:"6,000+ проверенных контактов продавцов — с email, доходами и метриками отзывов.",ind_ec_results_text4:"89%+ валидность email — cold email кампании с в 10 раз лучшей доставкой.",ind_b2b_challenge:"Проблема",ind_b2b_challenge_text:"B2B команды дни строят списки на LinkedIn, платят подписку и получают устаревшие контакты. Cold email кампании падают из-за качества данных. Нужно 3,000+ проверенных лидов быстро.",ind_b2b_solution:"Наше решение",ind_b2b_solution_text:"Мы извлекаем лиц, принимающих решения с LinkedIn, Twitter, каталогов и Crunchbase с фильтрацией по ICP. Каждый контакт проверен по email (97%+ валидность), обогащён телефоном, данными компании, tech stack и доходами. Мы настраиваем прогрев домена, SPF/DKIM и инфраструктуру для последовательностей.",ind_b2b_results:"Что вы получите",ind_b2b_results_text:"3,000-10,000 проверенных лидов — по должностям, размеру компании, отрасли и месторасположению.",ind_b2b_results_text2:"97%+ точность email — cold email кампании с лучшей по отрасли открываемостью.",ind_b2b_results_text3:"30+ часов экономии в месяц — больше нет поиска LinkedIn и сборки списков.",ind_b2b_results_text4:"Полная инфраструктура аутрича — прогрев, шаблоны и отчёты аналитики.",ind_sw_challenge:"Проблема",ind_sw_challenge_text:"Универсальные инструменты не подходят вашему рабочему процессу. Нужны парсеры, пайплайны и интеграции ботов, но это дорого и месяцы разработки. Оффшорные команды делают качество плохо.",ind_sw_solution:"Наше решение",ind_sw_solution_text:"Мы создаём инструменты на Python для вашего процесса. Парсеры для любых сайтов, Telegram/Discord боты для уведомлений и доставки, интеграции с Salesforce/HubSpot/Pipedrive. Разовая оплата, без месячных подписок.",ind_sw_results:"Что вы получите",ind_sw_results_text:"Готовые инструменты за 2-4 недели — не месяцы ожидания.",ind_sw_results_text2:"Разовая оплата, ноль месячных платежей — создано один раз, работает вечно.",ind_sw_results_text3:"JavaScript рендеринг и автоматизация по расписанию — справляется со сложными сайтами и ежедневными запусками.",ind_sw_results_text4:"Интеграции Google Sheets, API, базы данных — результаты где вам нужны."},
+ua:{nav_industries:"Галузi",nav_services:"Послуги",nav_cases:"Кейси",nav_team:"Команда",nav_cta:"Почати",hero_badge:"Приймаємо нових клiєнтiв",hero_h1:'Вашi наступнi 1000 клiєнтiв. <span class="highlight">Знайдемо. Перевiримо. Доставимо.</span>',hero_p:"Веб-скрейпiнг, верифiкованi бази, cold email та автоматизацiя на Python для нерухомостi, e-commerce та B2B. Разове налаштування, щоденнi результати.",hero_btn1:"Безкоштовна консультацiя",hero_btn2:"Рiшення",stat_leads:"Лiдiв доставлено",stat_accuracy:"Точнiсть даних",stat_clients:"Клiєнтiв",stat_sub:"Без пiдписок",ind_tag:"Галузi",ind_h2:"Рiшення для вашої галузi",ind_p:"Створюємо системи збору даних та лiдогенерацiї пiд конкретнi бiзнес-вертикалi",tab_re:"Нерухомiсть",tab_ec:"E-Commerce",tab_b2b:"B2B лiдогенерацiя",tab_sw:"Софт i боти",re_h3:"Аналiтика нерухомостi",re_p:"Автоматизований збiр даних про нерухомiсть, монiторинг ринку та аналiз конкурентiв. Зупинiть ручне копiювання — отримуйте аналiтику в таблицю щоранку.",ec_h3:"Данi та автоматизацiя для E-Commerce",ec_p:"Монiторинг цiн конкурентiв, вiдстеження наявностi товарiв та бази продавцiв з Amazon, eBay, Shopify та будь-яких маркетплейсiв.",b2b_h3:"B2B лiдогенерацiя",b2b_p:"Багатоканальний пошук потенцiйних клiєнтiв через LinkedIn, Twitter/X, каталоги та галузевi платформи. Верифiкованi бази та cold email кампанiї.",sw_h3:"Кастомний софт i боти",sw_p:"Iнструменти на Python пiд ваш робочий процес. Парсери, Telegram-боти, iнтеграцiї з CRM та дата-пайплайни. Разова оплата, без пiдписок.",sw_roi_h:"Чому кастомний софт?",sw_roi_1:"Разова оплата",sw_roi_2:"Щомiсячних платежiв",sw_roi_3:"Доставка",cases_tag:"Кейси",cases_h2:"Результати говорять самi",cs7_h:"iGaming iндустрiя \u2014 база LinkedIn",cs7_p:"Створили верифiковану базу 2000+ iGaming спецiалiстiв: CEO, CPO, Affiliate Manager, Head of Product з Betsson, 888, Parimatch, SoftSwiss та 50+ операторiв.",cs7_m1:"Профiлiв",cs7_m2:"Email збiгiв",cs7_m3:"Телефонiв",team_tag:"Команда",team_h2:"Люди за вашим пайплайном",t1_role:"Засновник i CEO",t1_bio:"10+ рокiв у дата-iнжинiрингу та B2B продажах. Побудував автоматизованi дата-пайплайни та системи лiдогенерацiї для 60+ компанiй. Експерт Python.",t2_role:"Керiвник Data Engineering",t2_bio:"Експерт Python з великомасштабного парсингу, iнтеграцiї API та дата-пайплайнiв.",t3_role:"Експерт з аутрiчу i доставностi",t3_bio:"Керував 200+ cold email кампанiями. Експерт з email-iнфраструктури та копiрайтингу.",t4_role:"Розробник автоматизацiї i ботiв",t4_bio:"Full-stack розробник на Python: боти, парсери, CRM-iнтеграцiї. Telegram-боти з 50K+ користувачiв.",test_tag:"Вiдгуки",test_h2:"Що кажуть клiєнти",contact_tag:"Почати",contact_h2:"Побудуємо ваш пайплайн",contact_p:"Розкажiть про бiзнес. Безкоштовна консультацiя.",f_name:"Ваше iм\u2019я",f_email:"Робочий email",f_company:"Компанiя",f_service:"Потрiбна послуга",f_select:"Оберiть",f_message:"Розкажiть про вашi цiлi",f_submit:"Вiдправити заявку \u2192",f_note:"Вiдповiдаємо протягом 24 годин.",f_ok_h:"Повiдомлення надiслано!",f_ok_p:"Зв\u2019яжемось протягом 24 годин.",qc_or:"Або пишiть напряму \u2014 вiдповiдаємо швидше:",qc_tg:"Написати в Telegram",qc_email:"Надiслати листа",qc_divider:"або заповнiть форму",cs1_h:"Агентство в Дубаї \u2014 Ринкова аналiтика",cs1_p:"Створили автоматичний парсер збору 500+ транзакцiй нерухомостi щодня з DXBInteract. Дашборд в Google Sheets з трендами цiн i аналiтикою районiв.",cs1_m1:"Об'єктiв/день",cs1_m2:"Економiя/мiсяць",cs1_m3:"Окупнiсть",cs2_h:"Кампанiя залучення Amazon продавцiв",cs2_p:"Зiбрали 6,700 продавцiв Amazon з 100+ продажiв на мiсяць. Cold email кампанiя з 89% валiднiстю email та ROI 12x.",cs2_m1:"Продавцiв",cs2_m2:"Валiднiсть email",cs2_m3:"ROI",cs3_h:"VC фонд \u2014 Twitter Deal Flow",cs3_p:"Кастомний бот монiторингу Twitter/X по сигналах фандрейзингу фаундерiв. Вилучили 4,800+ профiлiв. 38 зустрiчей за перший квартал.",cs3_m1:"Фаундерiв",cs3_m2:"Вiдповiли",cs3_m3:"Зустрiчей",cs4_h:"HR платформа \u2014 Аутрiч через LinkedIn",cs4_p:"Зiбрали базу 3,200 HR Directors через LinkedIn. Персоналiзована cold email послiдовнiсть. Вiдповiдей 8.2%, 24 зустрiчi за перший мiсяць.",cs4_m1:"Контактiв",cs4_m2:"Зустрiчей",cs4_m3:"Вiдповiдей",cs5_h:"Payment стартап \u2014 Вихiд на Європу",cs5_p:"Багатоканальна база CFO в Нiмеччинi, Великобританiї, Нiдерландах. Персоналiзацiя по tech стеку. Вiдповiдей 11%.",cs5_m1:"Контактiв",cs5_m2:"Зустрiчей",cs5_m3:"Вiдповiдей",cs6_h:"Analytics Tool \u2014 Переманювання клiєнтiв",cs6_p:"Визначили 2,300 компанiй, якi використовують продукт конкурента. Цiльовi кампанiї дали 7 закритих угод.",cs6_m1:"Компанiй",cs6_m2:"Демо",cs6_m3:"Угод",rev1:"Наш аналiтик витрачав 3 години щоранку на збiр даних з DXBInteract. Тепер 500+ угод з iсторiєю транзакцiй з'являються в Google Таблицi о 7 ранку автоматично. Час реакцiї на ринок скоротився з 3 днiв до того ж дня. Додали ще 3 мiста \u2014 без додаткових витрат.",rev2:"Один квартал з Twitter ботом: 12 стартапiв знайдено до того, як вони з'явилися на Crunchbase \u2014 3 вже в нашому портфелi. Пайплайн економить аналiтикам 15+ годин на тиждень. Заплатили один раз.",rev3:"Протестували 4 постачальникiв даних за 2 роки. Середня валiднiсть email у iнших: 35\u201350%. TrafficLions перша партiя: 89% валiдних з 6,700 записiв за 3 днi. Запустили кампанiю того ж тижня. Конверсiя в демо: 2.1% \u2014 утричi вище попереднього постачальника.",modal_cta_tg:"Обговорити проект",modal_cta_email:"Отримати кошторис",cs1_challenge:"Проблема",cs1_challenge_text:"Агентство нерухомостi в Дубаї вручну копiювало дані з 5 сайтiв. Аналiтик витрачав 3+ години щодня, данi були старими на 1-2 дні. Втрачали на ринку.",cs1_solution:"Рішення",cs1_solution_text:"Автоматичний парсер: 500+ транзакцiй щодня з DXBInteract. Данi в Google Sheets о 7 ранку. Тренди цiн i порівняння районів.",cs1_results:"Результати",cs1_results_text:"3 години/день звільнено \u2014 стратегія.",cs1_results_text2:"Реакцiя на ринок: 3 дні \u2192 того ж дня.",cs1_results_text3:"$1.5K економiї/місяць.",cs1_results_text4:"Розширено до 3 міст, нульові витрати.",cs2_challenge:"Проблема",cs2_challenge_text:"E-commerce SaaS потрібно 6,700 контактів Amazon продавців. Ручний пошук: повільно, неповно.",cs2_solution:"Рішення",cs2_solution_text:"Зібрали 6,700 продавців з 100+ продажiв. Email з сайтiв та LinkedIn. 89% валiдної верифікації.",cs2_results:"Результати",cs2_results_text:"Кампанія запущена за 1 тиждень.",cs2_results_text2:"2.1% конверсія в демо (3× середня).",cs2_results_text3:"12x ROI: 140 демо, 12 контрактів.",cs2_results_text4:"Разова оплата, без підписок.",cs3_challenge:"Проблема",cs3_challenge_text:"VC фонд пропускав deal flow. На Crunchbase уже фундовані конкурентами. Нужні сигнали за 2-3 тижні.",cs3_solution:"Рішення",cs3_solution_text:"Twitter/X бот: fundraising сигнали, вакансії, анонси. 4,800+ профілiв щодня.",cs3_results:"Результати",cs3_results_text:"Q1: 12 стартапів до Crunchbase (3 в портфелю).",cs3_results_text2:"173 відповіді фаундерів (3.6% DM).",cs3_results_text3:"38 зустрічей.",cs3_results_text4:"Окупається на 1 закритій угоді.",cs4_challenge:"Проблема",cs4_challenge_text:"HR-Tech SaaS потребує 50 сделок Q2. Нeма списку. Ручна збiрка: 4 тижні.",cs4_solution:"Рішення",cs4_solution_text:"3,200 HR Directors з LinkedIn. Сегментацiя по розмiру. Персоналізацiя за їх постами.",cs4_results:"Результати",cs4_results_text:"8.2% reply rate (2-3× мiжнародна норма).",cs4_results_text2:"24 зустрiчі місяць 1 (4 демо, 2 пілоти).",cs4_results_text3:"$180K pipeline з одного списку.",cs4_results_text4:"Доставлено за 5 днiв, окупаємість 3 тижні.",cs5_challenge:"Проблема",cs5_challenge_text:"Payment processor розширення на ЄС: нульова база CFO. 'Потребуємо 8 сделок Q3 або пропадеМ мету.'",cs5_solution:"Рішення",cs5_solution_text:"LinkedIn + Crunchbase + локальні каталоги. 200-2000 працівників. Персоналізовано по tech стеку.",cs5_results:"Результати",cs5_results_text:"5,400 контактів, 3 країни, 7 днiв.",cs5_results_text2:"11% reply rate vs 2% середня.",cs5_results_text3:"42 зустрiчі, 8 пілотів Q3.",cs5_results_text4:"$2.8M ARR, окупаємість 2 сделки.",cs6_challenge:"Проблема",cs6_challenge_text:"Analytics SaaS втрачає конкуренту. Як знайти компанії, які використовують продукт конкурента?",cs6_solution:"Рішення",cs6_solution_text:"2,300 компаній через G2, Twitter, вакансії. 'Switch' кампанія з ROI порівняннями.",cs6_results:"Результати",cs6_results_text:"19 демо від користувачів конкурента.",cs6_results_text2:"7 сделок по $280K ACV (переходять).",cs6_results_text3:"3.8% vs 0.2% середня (18× вище).",cs6_results_text4:"Перша сделка за 6 тижнів, саморенфінансування.",cs7_challenge:"Проблема",cs7_challenge_text:"iGaming affiliate мережа: потребує партнерів (оператори, провайдери ігор). Верифіковані контакти CEO, CPO, Affiliate Mgrs у Betsson, 888, Parimatch, 50+ операторів.",cs7_solution:"Рішення",cs7_solution_text:"2,000+ iGaming спеціалістів на LinkedIn. Сегментація за ролями, компанією, регіоном. Email (65%) та телефон (30%).",cs7_results:"Результати",cs7_results_text:"2,000+ верифіковані профілі, активні, поточні.",cs7_results_text2:"65% email збіг (робочі email).",cs7_results_text3:"30% телефонне покриття (прямі лінії).",cs7_results_text4:"3 партнерства за 2 місяці. Щорічні оновлення.",ind_learn_more:"Дізнатися більше",ind_re_challenge:"Проблема",ind_re_challenge_text:"Фахівці з нерухомості витрачають години на копіювання оголошень з різних сайтів до таблиць. Ринкова інформація завжди на 1-2 дні застаріла. Аналіз конкурентів робиться вручну. Ви втрачаєте угоди через застарілі дані.",ind_re_solution:"Наше рішення",ind_re_solution_text:"Ми створюємо автоматизовані парсери для збору даних про нерухомість з основних платформ. Щоранку в Google Sheets з'являються повні об'єкти, ціни, характеристики та історія транзакцій. Ви отримуєте реальні тренди цін, відстеження дохідності та моніторинг конкурентів — всё автоматично.",ind_re_results:"Що ви отримаєте",ind_re_results_text:"100-1000 об'єктів/день в автоматичному режимі — повне покриття ринку в одній таблиці.",ind_re_results_text2:"40+ годин вільно на місяць — аналітик сконцентрується на стратегії, а не на збірці даних.",ind_re_results_text3:"Цінова розвідка в реальному часі — бачите тренди раніше конкурентів.",ind_re_results_text4:"Верифіковані бази агентів і забудовників — контакти з email і телефонами для кампаній.",ind_ec_challenge:"Проблема",ind_ec_challenge_text:"E-commerce команди години моніторять ціни конкурентів на Amazon, eBay, Shopify. Ручна коригування повільна. Немає списків перевірених продавців для партнерств. Сповіщення про наявність приходять занадто пізно.",ind_ec_solution:"Наше рішення",ind_ec_solution_text:"Ми витягуємо дані про продавців з Amazon, eBay, Etsy, Shopify з автоматичним моніторингом цін. Отримуйте щоденні оновлення цін, сповіщення про наявність і аналітику відгуків. Створюйте перевірені B2B бази продавців з email і даними доходів.",ind_ec_results:"Що ви отримаєте",ind_ec_results_text:"Відстеження цін конкурентів у реальному часі — міняйте стратегію раніше ринку.",ind_ec_results_text2:"20+ годин економії на місяць — позбудьтесь ручного моніторингу.",ind_ec_results_text3:"6,000+ перевірених контактів продавців — з email, доходами та метриками відгуків.",ind_ec_results_text4:"89%+ валідність email — cold email кампанії з в 10 разів кращою доставкою.",ind_b2b_challenge:"Проблема",ind_b2b_challenge_text:"B2B команди дні будують списки на LinkedIn, платять підписку і отримують застарілі контакти. Cold email кампанії падають через якість даних. Потрібно 3,000+ перевірених лідів швидко.",ind_b2b_solution:"Наше рішення",ind_b2b_solution_text:"Ми витягуємо осіб, які приймають рішення з LinkedIn, Twitter, каталогів і Crunchbase з фільтрацією за ICP. Кожен контакт перевірено по email (97%+ валідність), збагачено телефоном, даними компанії, tech stack і доходами. Ми налаштовуємо прогрів домена, SPF/DKIM і інфраструктуру для послідовностей.",ind_b2b_results:"Що ви отримаєте",ind_b2b_results_text:"3,000-10,000 перевірених лідів — за посадами, розміром компанії, галуззю і місцеположенням.",ind_b2b_results_text2:"97%+ точність email — cold email кампанії з кращою по галузі відкриваємістю.",ind_b2b_results_text3:"30+ годин економії на місяць — більше немає пошуку LinkedIn і збірки списків.",ind_b2b_results_text4:"Повна інфраструктура аутричу — прогрів, шаблони і звіти аналітики.",ind_sw_challenge:"Проблема",ind_sw_challenge_text:"Універсальні інструменти не підходять вашому робочому процесу. Потрібні парсери, пайплайни і інтеграції ботів, але це дорого і місяці розробки. Офшорні команди роблять якість погано.",ind_sw_solution:"Наше рішення",ind_sw_solution_text:"Ми створюємо інструменти на Python для вашого процесу. Парсери для будь-яких сайтів, Telegram/Discord боти для сповіщень і доставки, інтеграції з Salesforce/HubSpot/Pipedrive. Разова оплата, без місячних підписок.",ind_sw_results:"Що ви отримаєте",ind_sw_results_text:"Готові інструменти за 2-4 тижні — не місяці очікування.",ind_sw_results_text2:"Разова оплата, нуль місячних платежів — створено один раз, працює вічно.",ind_sw_results_text3:"JavaScript рендеринг і автоматизація за розкладом — справляється зі складними сайтами і щоденними запусками.",ind_sw_results_text4:"Інтеграції Google Sheets, API, бази даних — результати де вам потрібні."},
+};
+
+function setLang(lang){
+    if(!T[lang])return;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key=el.dataset.i18n;
+        if(key in T[lang]){
+            if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.placeholder=T[lang][key];
+            else if(el.tagName==='OPTION')el.textContent=T[lang][key];
+            else el.innerHTML=T[lang][key];
+        }
+    });
+    document.querySelectorAll('.lang-btn').forEach(b=>{
+        if(b.dataset.lang===lang){b.classList.add('active')}else{b.classList.remove('active')}
+    });
+    document.documentElement.lang=lang;
+    localStorage.setItem('lang',lang);
+}
+// LANGUAGE INITIALIZATION
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+document.addEventListener('DOMContentLoaded',()=>{
+    const savedLang=localStorage.getItem('lang')||'en';
+    if(T[savedLang])setLang(savedLang);
+});
+
+// MODALS
+function openModal(modalId){document.getElementById(modalId).classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(modalId){document.getElementById(modalId).classList.remove('active');document.body.style.overflow='auto'}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+</script>
+</body>
+</html>
